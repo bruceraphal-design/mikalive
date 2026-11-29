@@ -6,54 +6,42 @@
 <title>SmartBox - Raphael</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-  body{color:#fff;min-height:100vh;background:#0a0a12 url('fundo2.jpg') no-repeat center center fixed;background-size:cover}
-  body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,.65) 40%,rgba(5,5,15,.95) 100%);z-index:0}
-  header,main,section{position:relative;z-index:1}
-  header{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;gap:12px;flex-wrap:wrap}
-  .logo{font-size:30px;font-weight:900;letter-spacing:1px;text-shadow:0 2px 10px #000}.logo span{color:#e50914}
-  .busca{flex:1;max-width:520px;display:flex;gap:8px}
-  .busca input{flex:1;padding:13px 18px;border-radius:25px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.65);color:#fff;outline:none;font-size:15px}
-  .busca input::placeholder{color:#ccc}
-  .busca button{padding:12px 18px;border-radius:25px;border:none;background:#e50914;color:#fff;font-weight:bold;cursor:pointer}
+  body{background:#0b0b12;color:#fff}
+  header{position:sticky;top:0;z-index:10;background:#0b0b12;padding:14px 16px;display:flex;gap:10px;align-items:center;border-bottom:1px solid #222}
+  .logo{font-size:24px;font-weight:900;white-space:nowrap}.logo span{color:#e50914}
+  .busca{flex:1;display:flex;gap:8px}
+  .busca input{flex:1;padding:11px 14px;border-radius:20px;border:1px solid #333;background:#1a1a26;color:#fff;outline:none}
+  .busca button{padding:11px 14px;border-radius:20px;border:none;background:#e50914;color:#fff;font-weight:bold;cursor:pointer}
   .busca button.limpar{background:#333}
-  .hero{margin:10px 24px 0;padding:28px;border-radius:20px;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;background-size:cover;background-position:center;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.2)}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 70%)}
-  .hero>*{position:relative;z-index:1}
-  .hero h1{font-size:38px;line-height:1.05;text-shadow:0 2px 12px #000}.hero h1 span{color:#ff2a3a}
-  .hero p{margin:10px 0;color:#eee;max-width:600px;line-height:1.4;text-shadow:0 1px 6px #000}
-  .hero .botoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-  .hero button{padding:12px 20px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;font-size:15px}
-  .btn-vermelho{background:#e50914;color:#fff}.btn-cinza{background:rgba(255,255,255,.9);color:#000}
-  h2{padding:22px 24px 10px;font-size:21px}
-  .grade{display:flex;gap:14px;padding:0 24px 10px;overflow-x:auto;padding-bottom:16px}
-  .grade::-webkit-scrollbar{height:8px}.grade::-webkit-scrollbar-thumb{background:#333;border-radius:10px}
-  .app{min-width:150px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:20px 10px;text-align:center;cursor:pointer;backdrop-filter:blur(8px)}
-  .app:hover{transform:translateY(-3px);background:rgba(255,255,255,.22)}
-  .app .icone{font-size:34px;margin-bottom:8px}.app b{font-size:14px}
-  .fileira{padding:0 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-  .cartao{background:#1a1a26;border-radius:14px;overflow:hidden;cursor:pointer;border:1px solid rgba(255,255,255,.12)}
-  .cartao:hover{transform:scale(1.04);border-color:#e50914}
-  .cartao img{width:100%;height:220px;object-fit:cover;display:block;background:#222}
-  .cartao .info{padding:10px}
-  .cartao b{font-size:14px;display:block;line-height:1.3}
-  .cartao small{color:#aaa;font-size:12px}
-  .cartao .nota{color:#ffcc00;font-weight:bold;font-size:12px;margin-top:4px}
-  .filtros{display:flex;gap:8px;padding:0 24px 10px;flex-wrap:wrap}
-  .filtros button{padding:9px 16px;border-radius:20px;border:1px solid #fff;background:transparent;color:#fff;cursor:pointer;font-weight:bold}
+  .hero{margin:16px;border-radius:16px;overflow:hidden;position:relative;min-height:220px;display:flex;align-items:flex-end;background:#222;background-size:cover;background-position:center}
+  .hero .txt{position:relative;z-index:1;padding:18px;width:100%;background:linear-gradient(transparent,rgba(0,0,0,.9))}
+  .hero h1{font-size:26px;line-height:1.2}.hero h1 span{color:#ff2a3a}
+  .hero p{font-size:13px;color:#ddd;margin:8px 0;line-height:1.4}
+  .hero .botoes{display:flex;gap:8px}
+  .hero .botoes button{padding:10px 16px;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
+  .aviso{background:#ffcc00;color:#000;margin:12px 16px;padding:10px;border-radius:10px;font-weight:bold;font-size:13px}
+  .secao{padding:18px 16px 0}
+  .secao h2{font-size:19px;margin-bottom:12px}
+  .apps{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+  .apps div{min-width:110px;background:#1a1a26;border:1px solid #2a2a3a;border-radius:14px;padding:16px 8px;text-align:center;cursor:pointer}
+  .apps .icone{font-size:26px}.apps b{font-size:12px}
+  .filtros{display:flex;gap:8px;margin-bottom:12px}
+  .filtros button{padding:8px 14px;border-radius:20px;border:1px solid #444;background:transparent;color:#fff;cursor:pointer;font-weight:bold}
   .filtros button.ativo{background:#e50914;border-color:#e50914}
-  .aviso{background:#ffcc00;color:#000;padding:10px 16px;border-radius:10px;margin:10px 24px;font-weight:bold;font-size:14px;position:relative;z-index:1}
-  /* Modal */
-  .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:99;padding:16px}
-  .modal.aberto{display:flex}
-  .modal-box{background:#14141f;width:100%;max-width:560px;border-radius:18px;overflow:hidden;max-height:90vh;overflow-y:auto}
-  .modal-box img{width:100%;height:300px;object-fit:cover}
-  .modal-box .conteudo{padding:18px}
-  .modal-box h3{font-size:22px;margin-bottom:8px}
-  .modal-box p{color:#ccc;line-height:1.5;font-size:14px}
-  .modal-box .acoes{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-  .modal-box .acoes button,.modal-box .acoes a{padding:11px 16px;border-radius:10px;border:none;font-weight:bold;cursor:pointer;text-decoration:none;font-size:14px}
-  .fechar{float:right;background:#333;color:#fff;border:none;padding:8px 12px;border-radius:50%;cursor:pointer}
-  .vazio{color:#aaa;padding:10px}
+  .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media(min-width:600px){.grade{grid-template-columns:repeat(5,1fr)}}
+  .cartao{background:#1a1a26;border-radius:12px;overflow:hidden;cursor:pointer}
+  .cartao img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}
+  .cartao .info{padding:8px}.cartao b{font-size:12px;display:block;line-height:1.3}.cartao small{color:#aaa;font-size:11px}.nota{color:#ffcc00;font-size:11px;font-weight:bold;margin-top:3px}
+  .vazio{color:#aaa;font-size:13px}
+  /* Detalhe organizado - abre embaixo, não flutua */
+  #detalhe{display:none;margin:16px;background:#16161f;border:1px solid #333;border-radius:16px;overflow:hidden}
+  #detalhe img{width:100%;height:200px;object-fit:cover}
+  #detalhe .c{padding:16px}
+  #detalhe h3{font-size:20px;margin-bottom:8px}
+  #detalhe p{color:#ccc;font-size:13px;line-height:1.5}
+  #detalhe .acoes{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  #detalhe .acoes button{flex:1;padding:12px;border-radius:10px;border:none;font-weight:bold;cursor:pointer}
 </style>
 </head>
 <body>
@@ -61,171 +49,159 @@
 <header>
   <div class="logo">SMART<span>BOX</span></div>
   <div class="busca">
-    <input type="text" id="campo-busca" placeholder="🔍 Buscar qualquer filme ou série... ex: Batman">
-    <button onclick="pesquisaInteligente()">Buscar</button>
-    <button class="limpar" onclick="limparBusca()">✖</button>
+    <input id="campo-busca" placeholder="Buscar filme ou série...">
+    <button onclick="pesquisa()">Buscar</button>
+    <button class="limpar" onclick="limpar()">✖</button>
   </div>
 </header>
 
 <div class="aviso" id="aviso-api">⚠️ Cole sua Chave da API lá embaixo no código</div>
 
 <div class="hero" id="hero">
-  <h1>Bem-vindo, <span>Raphael</span></h1>
-  <p id="hero-desc">O que vamos assistir hoje? Escolha um filme em alta ou pesquise qualquer um lá em cima.</p>
-  <div class="botoes">
-    <button class="btn-vermelho" onclick="abrirTrailerHero()">▶ Ver Trailer</button>
-    <button class="btn-cinza" onclick="verOndeAssistirHero()">Onde Assistir</button>
-  </div>
-</div>
-
-<h2>📺 Aplicativos</h2>
-<div class="grade">
-  <div class="app" onclick="window.open('https://www.netflix.com','_blank')"><div class="icone">🎬</div><b>Netflix</b></div>
-  <div class="app" onclick="window.open('https://www.primevideo.com','_blank')"><div class="icone">📦</div><b>Prime Video</b></div>
-  <div class="app" onclick="window.open('https://www.max.com','_blank')"><div class="icone">🟣</div><b>HBO Max</b></div>
-  <div class="app" onclick="window.open('https://www.disneyplus.com','_blank')"><div class="icone">✨</div><b>Disney+</b></div>
-  <div class="app" onclick="window.open('https://globoplay.globo.com','_blank')"><div class="icone">🌐</div><b>Globoplay</b></div>
-  <div class="app" onclick="window.open('https://www.youtube.com','_blank')"><div class="icone">▶️</div><b>YouTube</b></div>
-  <div class="app" onclick="window.open('https://open.spotify.com','_blank')"><div class="icone">🎵</div><b>Spotify</b></div>
-  <div class="app" onclick="window.open('https://pluto.tv','_blank')"><div class="icone">📡</div><b>Pluto TV - Grátis</b></div>
-</div>
-
-<h2 id="titulo-resultado">🔥 Em Alta Hoje</h2>
-<div class="filtros">
-  <button id="f-todos" class="ativo" onclick="filtrar('todos')">📁 Todos</button>
-  <button id="f-filme" onclick="filtrar('filme')">🎬 Filmes</button>
-  <button id="f-serie" onclick="filtrar('serie')">📺 Séries</button>
-</div>
-
-<div id="lista-principal" class="fileira"><p class="vazio">Carregando...</p></div>
-
-<h2>🎬 Filmes Populares</h2>
-<div id="lista-filmes" class="fileira"></div>
-
-<h2>📺 Séries Populares</h2>
-<div id="lista-series" class="fileira"></div>
-
-<!-- JANELA DO FILME -->
-<div class="modal" id="modal" onclick="if(event.target.id==='modal') fecharModal()">
-  <div class="modal-box">
-    <img id="modal-capa" src="">
-    <div class="conteudo">
-      <button class="fechar" onclick="fecharModal()">✖</button>
-      <h3 id="modal-titulo"></h3>
-      <p id="modal-desc"></p>
-      <div class="acoes">
-        <button class="btn-vermelho" style="background:#e50914;color:#fff" id="btn-trailer">▶ Trailer</button>
-        <a style="background:#fff;color:#000" id="btn-onde" target="_blank">Onde Assistir</a>
-        <a style="background:#333;color:#fff" id="btn-tmdb" target="_blank">Ver no TMDB</a>
-      </div>
+  <div class="txt">
+    <h1>Bem-vindo, <span>Raphael</span></h1>
+    <p id="hero-desc">O que vamos assistir hoje?</p>
+    <div class="botoes">
+      <button style="background:#e50914;color:#fff" onclick="trailerHero()">▶ Trailer</button>
+      <button style="background:#fff;color:#000" onclick="ondeHero()">Onde Assistir</button>
     </div>
   </div>
 </div>
 
+<div id="detalhe">
+  <img id="d-capa">
+  <div class="c">
+    <h3 id="d-titulo"></h3>
+    <p id="d-desc"></p>
+    <div class="acoes">
+      <button style="background:#e50914;color:#fff" id="d-trailer">▶ Trailer</button>
+      <button style="background:#fff;color:#000" id="d-onde">Onde Assistir</button>
+      <button style="background:#333;color:#fff" onclick="fecharDetalhe()">Fechar ✖</button>
+    </div>
+  </div>
+</div>
+
+<div class="secao">
+  <h2>📺 Aplicativos</h2>
+  <div class="apps">
+    <div onclick="window.open('https://www.netflix.com','_blank')"><div class="icone">🎬</div><b>Netflix</b></div>
+    <div onclick="window.open('https://www.primevideo.com','_blank')"><div class="icone">📦</div><b>Prime</b></div>
+    <div onclick="window.open('https://www.max.com','_blank')"><div class="icone">🟣</div><b>Max</b></div>
+    <div onclick="window.open('https://www.disneyplus.com','_blank')"><div class="icone">✨</div><b>Disney+</b></div>
+    <div onclick="window.open('https://pluto.tv','_blank')"><div class="icone">📡</div><b>Pluto Grátis</b></div>
+  </div>
+</div>
+
+<div class="secao">
+  <h2 id="titulo-resultado">🔥 Em Alta Hoje</h2>
+  <div class="filtros">
+    <button id="f-todos" class="ativo" onclick="filtrar('todos')">Todos</button>
+    <button id="f-filme" onclick="filtrar('filme')">🎬 Filmes</button>
+    <button id="f-serie" onclick="filtrar('serie')">📺 Séries</button>
+  </div>
+  <div id="lista-principal" class="grade"><p class="vazio">Carregando...</p></div>
+</div>
+
+<div class="secao">
+  <h2>🎬 Filmes Populares</h2>
+  <div id="lista-filmes" class="grade"></div>
+</div>
+
+<div class="secao" style="padding-bottom:30px">
+  <h2>📺 Séries Populares</h2>
+  <div id="lista-series" class="grade"></div>
+</div>
+
 <script>
-/* 👉 ÚNICO LUGAR PRA MEXER - COLA SUA CHAVE AQUI: */
 const CHAVE_TMDB = "98e3a8f3429bfffc11e88842eb0d338e";
 
-let filmes = [], series = [], emAlta = [], filmeHero = null, filtroAtual = 'todos', itemAberto = null;
+let filmes=[], series=[], emAlta=[], filmeHero=null, filtro='todos';
 
+function semDuplicar(lista){
+  const vistos=new Set(); return lista.filter(i=>{ if(vistos.has(i.id)) return false; vistos.add(i.id); return true; });
+}
 async function carregar(){
   if(!CHAVE_TMDB || CHAVE_TMDB==="COLOQUE_SUA_CHAVE_AQUI") return;
   document.getElementById("aviso-api").style.display="none";
   try{
-    const f1 = await fetch(`https://api.themoviedb.org/3/trending/all/day?api_key=${CHAVE_TMDB}&language=pt-BR`);
-    emAlta = (await f1.json()).results || [];
-    const f2 = await fetch(`https://api.themoviedb.org/3/movie/popular?api_key=${CHAVE_TMDB}&language=pt-BR&page=1`);
-    filmes = (await f2.json()).results || [];
-    const f3 = await fetch(`https://api.themoviedb.org/3/tv/popular?api_key=${CHAVE_TMDB}&language=pt-BR&page=1`);
-    series = (await f3.json()).results || [];
-    // Hero = primeiro em alta com imagem de fundo
-    filmeHero = emAlta.find(x=>x.backdrop_path) || emAlta[0];
+    const r1=await fetch(`https://api.themoviedb.org/3/trending/all/day?api_key=${CHAVE_TMDB}&language=pt-BR`);
+    emAlta=semDuplicar((await r1.json()).results||[]).filter(x=>x.media_type==='movie'||x.media_type==='tv');
+    const r2=await fetch(`https://api.themoviedb.org/3/movie/popular?api_key=${CHAVE_TMDB}&language=pt-BR&page=1`);
+    filmes=semDuplicar((await r2.json()).results||[]);
+    const r3=await fetch(`https://api.themoviedb.org/3/tv/popular?api_key=${CHAVE_TMDB}&language=pt-BR&page=1`);
+    series=semDuplicar((await r3.json()).results||[]);
+    filmeHero=emAlta.find(x=>x.backdrop_path)||emAlta[0];
     if(filmeHero){
-      const hero = document.getElementById("hero");
-      hero.style.backgroundImage = `url(https://image.tmdb.org/t/p/original${filmeHero.backdrop_path})`;
-      hero.querySelector("h1").innerHTML = `Bem-vindo, <span>Raphael</span><br>${filmeHero.title||filmeHero.name}`;
-      document.getElementById("hero-desc").innerText = (filmeHero.overview||"").slice(0,180)+"...";
+      document.getElementById("hero").style.backgroundImage=`url(https://image.tmdb.org/t/p/w780${filmeHero.backdrop_path})`;
+      document.getElementById("hero").querySelector("h1").innerHTML=`Bem-vindo, <span>Raphael</span><br>${filmeHero.title||filmeHero.name}`;
+      document.getElementById("hero-desc").innerText=(filmeHero.overview||"").slice(0,140)+"...";
     }
-    mostrarPrincipal();
-    mostrarLista(filmes,'filme',"lista-filmes");
-    mostrarLista(series,'serie',"lista-series");
-  }catch(e){ console.log(e); }
+    mostrarPrincipal(); mostrar(filmes,'filme',"lista-filmes"); mostrar(series,'serie',"lista-series");
+  }catch(e){}
 }
-
-function criarCartao(item, tipo){
-  if(!tipo) tipo = item.media_type==='tv' ? 'serie' : 'filme';
-  const titulo = item.title||item.name||"Sem título";
-  const ano = (item.release_date||item.first_air_date||"").slice(0,4);
-  const capa = item.poster_path ? "https://image.tmdb.org/t/p/w500"+item.poster_path : "https://via.placeholder.com/300x450?text=Sem+Capa";
-  const div = document.createElement("div"); div.className="cartao";
-  div.innerHTML = `<img src="${capa}"><div class="info"><b>${titulo}</b><small>${tipo==='serie'?'📺 Série':'🎬 Filme'} • ${ano}</small><div class="nota">⭐ ${(item.vote_average||0).toFixed(1)}</div></div>`;
-  div.onclick = ()=> abrirDetalhe(item, tipo);
-  return div;
+function cartao(item,tipo){
+  if(!tipo) tipo=item.media_type==='tv'?'serie':'filme';
+  const titulo=item.title||item.name||"Sem título";
+  const ano=(item.release_date||item.first_air_date||"").slice(0,4);
+  const capa=item.poster_path?`https://image.tmdb.org/t/p/w500${item.poster_path}`:"https://via.placeholder.com/300x450?text=Sem+Capa";
+  const d=document.createElement("div"); d.className="cartao";
+  d.innerHTML=`<img src="${capa}" loading="lazy"><div class="info"><b>${titulo}</b><small>${tipo==='serie'?'📺 Série':'🎬 Filme'} • ${ano}</small><div class="nota">⭐ ${(item.vote_average||0).toFixed(1)}</div></div>`;
+  d.onclick=()=>abrir(item,tipo);
+  return d;
 }
 function mostrarPrincipal(){
-  const el = document.getElementById("lista-principal"); el.innerHTML="";
-  let lista = filtroAtual==='filme' ? filmes : filtroAtual==='serie' ? series : emAlta;
-  if(lista.length===0) el.innerHTML='<p class="vazio">Nenhum resultado.</p>';
-  lista.forEach(i=> el.appendChild(criarCartao(i)));
+  const el=document.getElementById("lista-principal"); el.innerHTML="";
+  const lista=filtro==='filme'?filmes:filtro==='serie'?series:emAlta;
+  lista.slice(0,12).forEach(i=>el.appendChild(cartao(i)));
 }
-function mostrarLista(lista, tipo, id){
-  const el = document.getElementById(id); el.innerHTML="";
-  lista.slice(0,12).forEach(i=> el.appendChild(criarCartao(i, tipo)));
+function mostrar(lista,tipo,id){
+  const el=document.getElementById(id); el.innerHTML="";
+  lista.slice(0,9).forEach(i=>el.appendChild(cartao(i,tipo)));
 }
 function filtrar(t){
-  filtroAtual=t;
-  document.getElementById("f-todos").classList.remove("ativo");
-  document.getElementById("f-filme").classList.remove("ativo");
-  document.getElementById("f-serie").classList.remove("ativo");
+  filtro=t;
+  ["todos","filme","serie"].forEach(x=>document.getElementById("f-"+x).classList.remove("ativo"));
   document.getElementById("f-"+t).classList.add("ativo");
-  document.getElementById("titulo-resultado").innerText = t==='filme' ? "🎬 Filmes" : t==='serie' ? "📺 Séries" : "🔥 Em Alta Hoje";
+  document.getElementById("titulo-resultado").innerText=t==='filme'?"🎬 Filmes":t==='serie'?"📺 Séries":"🔥 Em Alta Hoje";
   mostrarPrincipal();
 }
-
-/* PESQUISA INTELIGENTE - busca direto na API */
-async function pesquisaInteligente(){
-  const texto = document.getElementById("campo-busca").value.trim();
-  if(!texto) return limparBusca();
-  document.getElementById("titulo-resultado").innerText = `🔍 Resultados para: "${texto}"`;
-  const el = document.getElementById("lista-principal"); el.innerHTML='<p class="vazio">Procurando...</p>';
-  try{
-    const r = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${CHAVE_TMDB}&language=pt-BR&query=${encodeURIComponent(texto)}&page=1`);
-    const d = await r.json();
-    const resultados = (d.results||[]).filter(x=>x.media_type==='movie'||x.media_type==='tv');
-    el.innerHTML="";
-    if(resultados.length===0) el.innerHTML='<p class="vazio">Não achei nada. Tenta outro nome.</p>';
-    resultados.forEach(i=> el.appendChild(criarCartao(i)));
-    window.scrollTo({top: document.getElementById("lista-principal").offsetTop-80, behavior:'smooth'});
-  }catch(e){ el.innerHTML='<p class="vazio">Erro na busca. Tenta de novo.</p>'; }
+async function pesquisa(){
+  const texto=document.getElementById("campo-busca").value.trim();
+  if(!texto) return limpar();
+  document.getElementById("titulo-resultado").innerText=`🔍 "${texto}"`;
+  const el=document.getElementById("lista-principal"); el.innerHTML='<p class="vazio">Procurando...</p>';
+  const q=encodeURIComponent(texto);
+  const [rf,rs]=await Promise.all([
+    fetch(`https://api.themoviedb.org/3/search/movie?api_key=${CHAVE_TMDB}&language=pt-BR&query=${q}`),
+    fetch(`https://api.themoviedb.org/3/search/tv?api_key=${CHAVE_TMDB}&language=pt-BR&query=${q}`)
+  ]);
+  const df=await rf.json(); const ds=await rs.json();
+  const res=semDuplicar([...(df.results||[]).map(x=>({...x,media_type:'movie'})), ...(ds.results||[]).map(x=>({...x,media_type:'tv'}))]);
+  el.innerHTML="";
+  if(!res.length) el.innerHTML='<p class="vazio">Não achei. Tenta outro nome.</p>';
+  res.slice(0,12).forEach(i=>el.appendChild(cartao(i)));
+  document.getElementById("detalhe").scrollIntoView({behavior:'smooth'});
 }
-function limparBusca(){
+function limpar(){
   document.getElementById("campo-busca").value="";
   document.getElementById("titulo-resultado").innerText="🔥 Em Alta Hoje";
   filtrar('todos');
 }
-document.getElementById("campo-busca").addEventListener("keydown", e=>{ if(e.key==="Enter") pesquisaInteligente(); });
-
-/* DETALHE + TRAILER + ONDE ASSISTIR */
-function abrirDetalhe(item, tipo){
-  itemAberto = {...item, _tipo: tipo};
-  document.getElementById("modal-titulo").innerText = (item.title||item.name) + " (" + (item.release_date||item.first_air_date||"").slice(0,4) + ")";
-  document.getElementById("modal-desc").innerText = item.overview || "Sem descrição.";
-  document.getElementById("modal-capa").src = item.backdrop_path ? "https://image.tmdb.org/t/p/w780"+item.backdrop_path : (item.poster_path ? "https://image.tmdb.org/t/p/w500"+item.poster_path : "");
-  document.getElementById("btn-onde").href = `https://www.justwatch.com/br/search?q=${encodeURIComponent(item.title||item.name)}`;
-  document.getElementById("btn-tmdb").href = `https://www.themoviedb.org/${tipo==='serie'?'tv':'movie'}/${item.id}`;
-  document.getElementById("btn-trailer").onclick = ()=> window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent((item.title||item.name)+" trailer oficial dublado")}`, "_blank");
-  document.getElementById("modal").classList.add("aberto");
+document.getElementById("campo-busca").addEventListener("keydown",e=>{if(e.key==="Enter") pesquisa();});
+function abrir(item,tipo){
+  document.getElementById("d-titulo").innerText=(item.title||item.name)+" ("+(item.release_date||item.first_air_date||"").slice(0,4)+")";
+  document.getElementById("d-desc").innerText=item.overview||"Sem descrição.";
+  document.getElementById("d-capa").src=item.backdrop_path?`https://image.tmdb.org/t/p/w780${item.backdrop_path}`:(item.poster_path?`https://image.tmdb.org/t/p/w500${item.poster_path}`:"");
+  const nome=item.title||item.name;
+  document.getElementById("d-trailer").onclick=()=>window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(nome+" trailer oficial")}`,"_blank");
+  document.getElementById("d-onde").onclick=()=>window.open(`https://www.justwatch.com/br/search?q=${encodeURIComponent(nome)}`,"_blank");
+  document.getElementById("detalhe").style.display="block";
+  document.getElementById("detalhe").scrollIntoView({behavior:'smooth'});
 }
-function fecharModal(){ document.getElementById("modal").classList.remove("aberto"); }
-function abrirTrailerHero(){
-  if(!filmeHero) return;
-  window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent((filmeHero.title||filmeHero.name)+" trailer oficial dublado")}`, "_blank");
-}
-function verOndeAssistirHero(){
-  if(!filmeHero) return;
-  window.open(`https://www.justwatch.com/br/search?q=${encodeURIComponent(filmeHero.title||filmeHero.name)}`, "_blank");
-}
-document.addEventListener("DOMContentLoaded", carregar);
+function fecharDetalhe(){ document.getElementById("detalhe").style.display="none"; }
+function trailerHero(){ if(filmeHero) window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent((filmeHero.title||filmeHero.name)+" trailer oficial")}`,"_blank"); }
+function ondeHero(){ if(filmeHero) window.open(`https://www.justwatch.com/br/search?q=${encodeURIComponent(filmeHero.title||filmeHero.name)}`,"_blank"); }
+document.addEventListener("DOMContentLoaded",carregar);
 </script>
 </body>
 </html>
