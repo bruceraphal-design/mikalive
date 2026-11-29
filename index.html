@@ -24,8 +24,6 @@
   .app b{font-size:15px}
   .aviso-api{background:#ffcc00;color:#000;padding:10px 16px;border-radius:10px;margin:10px 30px;font-weight:bold;font-size:14px}
   .em-destaque{padding:0 30px 20px;color:#ccc}
-
-  /* ================= PASTA DENTRO DO SITE - NOVO - NÃO MEXER NO DE CIMA ================= */
   #pasta-dentro-do-site{margin:20px 30px 40px;padding:20px;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.25);border-radius:18px;backdrop-filter:blur(10px)}
   #pasta-dentro-do-site h2{padding:0 0 12px}
   #pasta-dentro-do-site .sub{color:#ccc;font-size:14px;margin-bottom:14px}
@@ -34,7 +32,7 @@
   .botoes-pasta button.botao-ativo{background:#e50914;border-color:#e50914}
   .titulo-pasta{font-size:18px;margin:16px 0 10px}
   .grade-pasta{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
-  .cartao-pasta{background:rgba(255,255,255,.1);border-radius:12px;overflow:hidden;text-align:center;padding-bottom:8px}
+  .cartao-pasta{background:rgba(255,255,255,.1);border-radius:12px;overflow:hidden;text-align:center;padding-bottom:8px;cursor:pointer}
   .cartao-pasta img{width:100%;height:190px;object-fit:cover;display:block;background:#222}
   .cartao-pasta p{font-size:13px;padding:8px 6px 0;line-height:1.3}
   .vazio{color:#aaa;font-size:14px;padding:10px 0}
@@ -44,7 +42,7 @@
 
 <header>
   <div class="logo">SMART<span>BOX</span></div>
-  <div class="busca"><input type="text" placeholder="🔍 Buscar filmes, séries..."></div>
+  <div class="busca"><input type="text" id="campo-busca" placeholder="🔍 Buscar filmes, séries..." onkeyup="buscarNaPasta()"></div>
 </header>
 
 <div class="hero">
@@ -53,7 +51,7 @@
   <button>▶ Continuar Assistindo</button>
 </div>
 
-<div class="aviso-api" id="aviso-api">⚠️ API não configurada - Cole o link da API para carregar os filmes</div>
+<div class="aviso-api" id="aviso-api">⚠️ API não configurada - Cole sua Chave da API lá embaixo no código</div>
 
 <h2>📺 Aplicativos</h2>
 <div class="grade">
@@ -69,16 +67,12 @@
 </div>
 
 <h2>⭐ Em Destaque - Via API</h2>
-<div class="em-destaque">Configure a API para ver os destaques aqui.</div>
+<div class="em-destaque" id="em-destaque">Carregando destaques...</div>
 
-<!-- ======================================================= -->
-<!-- PASTA DENTRO DO SITE - É AQUI QUE VAI ORGANIZAR SOZINHO -->
-<!-- NÃO MEXER EM NADA ACIMA, SÓ COLAR O LINK LÁ EMBAIXO    -->
-<!-- ======================================================= -->
-
+<!-- PASTA DENTRO DO SITE -->
 <section id="pasta-dentro-do-site">
   <h2>📁 Minha Pasta</h2>
-  <p class="sub">Quando você colar o link da API, os filmes e séries vão aparecer aqui dentro, já organizados.</p>
+  <p class="sub">Filmes e séries organizados sozinhos pela API.</p>
 
   <div class="botoes-pasta">
     <button onclick="mostrarPasta('todos')" id="botao-todos" class="botao-ativo">📁 Todos</button>
@@ -87,124 +81,100 @@
   </div>
 
   <h3 class="titulo-pasta">🎬 Filmes</h3>
-  <div id="pasta-filmes" class="grade-pasta">
-    <p class="vazio">Nenhum filme ainda. Cole o link da API lá embaixo no código.</p>
-  </div>
+  <div id="pasta-filmes" class="grade-pasta"><p class="vazio">Carregando filmes...</p></div>
 
   <h3 class="titulo-pasta">📺 Séries</h3>
-  <div id="pasta-series" class="grade-pasta">
-    <p class="vazio">Nenhuma série ainda. Cole o link da API lá embaixo no código.</p>
-  </div>
+  <div id="pasta-series" class="grade-pasta"><p class="vazio">Carregando séries...</p></div>
 </section>
 
 <script>
 /* ============================================================
-   ÚNICO LUGAR QUE VOCÊ VAI MEXER - COLA SEU LINK AQUI
+   👉 ÚNICO LUGAR QUE VOCÊ VAI MEXER
+   COLA SUA CHAVE DA API (v3) AQUI DENTRO DAS ASPAS:
    ============================================================ */
+const CHAVE_TMDB = "98e3a8f3429bfffc11e88842eb0d338e";
 
-// 👉 COLA O LINK DA SUA API AQUI DENTRO DAS ASPAS:
-const LINK_DA_API = "https://megaembedapi.site/embed/IMDB_ID_or_TMDB_ID";
+/* NÃO MEXER DAQUI PRA BAIXO */
 
-// NÃO MEXER DAQUI PRA BAIXO - O SITE ORGANIZA SOZINHO
-
-let todosOsItens = [];
+let listaFilmes = [];
+let listaSeries = [];
+let abaAtual = 'todos';
 
 async function carregarPasta() {
   const aviso = document.getElementById("aviso-api");
-  if (!LINK_DA_API || LINK_DA_API === "") {
-    return; // Ainda sem link, mantém o aviso
+  if (!CHAVE_TMDB || CHAVE_TMDB === "COLOQUE_SUA_CHAVE_AQUI" || CHAVE_TMDB === "") {
+    document.getElementById("pasta-filmes").innerHTML = '<p class="vazio">Cole sua Chave da API lá no código para carregar.</p>';
+    document.getElementById("pasta-series").innerHTML = '<p class="vazio">Cole sua Chave da API lá no código para carregar.</p>';
+    document.getElementById("em-destaque").innerHTML = 'Cole sua Chave da API para ver os destaques.';
+    return;
   }
   aviso.style.display = "none";
 
   try {
-    const resposta = await fetch(LINK_DA_API);
-    const dados = await resposta.json();
+    // Busca Filmes Populares
+    const respFilmes = await fetch(`https://api.themoviedb.org/3/movie/popular?api_key=${CHAVE_TMDB}&language=pt-BR&page=1`);
+    const dadosFilmes = await respFilmes.json();
+    listaFilmes = dadosFilmes.results || [];
 
-    // Aceita qualquer formato que o link mandar:
-    // lista direta, .results, .filmes, .series, .data
-    let lista = dados.results || dados.filmes || dados.data || dados;
-    // Se vier separado filmes + series, junta tudo
-    if (dados.filmes && dados.series) {
-      lista = [...dados.filmes, ...dados.series];
-    }
-    if (!Array.isArray(lista)) lista = [];
+    // Busca Séries Populares
+    const respSeries = await fetch(`https://api.themoviedb.org/3/tv/popular?api_key=${CHAVE_TMDB}&language=pt-BR&page=1`);
+    const dadosSeries = await respSeries.json();
+    listaSeries = dadosSeries.results || [];
 
-    todosOsItens = lista;
+    // Destaque = primeiros 5 filmes
+    const destaques = listaFilmes.slice(0, 5).map(f => f.title || f.name).join(" • ");
+    document.getElementById("em-destaque").innerHTML = destaques;
+
     mostrarPasta('todos');
-
   } catch (erro) {
-    console.log("Erro ao carregar API:", erro);
+    console.log("Erro:", erro);
+    document.getElementById("em-destaque").innerHTML = 'Erro ao carregar. Confira se a chave está certa.';
   }
 }
 
-function pegarTitulo(item){
-  return item.title || item.titulo || item.nome || item.name || "Sem título";
-}
-
-function pegarCapa(item){
-  const capa = item.poster_path || item.poster || item.capa || item.imagem || item.thumbnail || "";
-  if (!capa) return "https://via.placeholder.com/300x450?text=Sem+Capa";
-  if (capa.startsWith("http")) return capa;
-  return "https://image.tmdb.org/t/p/w500" + capa;
-}
-
-function eSerie(item){
-  // O site descobre sozinho se é série
-  if (item.type === "serie" || item.type === "series" || item.tipo === "serie" || item.tipo === "series") return true;
-  if (item.media_type === "tv" || item.media_type === "serie") return true;
-  if (item.seasons || item.temporadas || item.episodios || item.first_air_date) return true;
-  if (item.category === "serie" || item.categoria === "serie") return true;
-  return false;
-}
-
-function criarCartao(item){
+function criarCartao(item, tipo) {
+  const titulo = item.title || item.name || "Sem título";
+  const capa = item.poster_path ? "https://image.tmdb.org/t/p/w500" + item.poster_path : "https://via.placeholder.com/300x450?text=Sem+Capa";
   const cartao = document.createElement("div");
   cartao.className = "cartao-pasta";
-  cartao.innerHTML = `<img src="${pegarCapa(item)}" alt="${pegarTitulo(item)}" onerror="this.src='https://via.placeholder.com/300x450?text=Sem+Capa'"><p>${pegarTitulo(item)}</p>`;
-  // Se o link tiver link pra assistir, clica e abre
-  const linkAssistir = item.link || item.url || item.watch_url;
-  if (linkAssistir) {
-    cartao.style.cursor = "pointer";
-    cartao.onclick = () => window.open(linkAssistir, "_blank");
-  }
+  cartao.innerHTML = `<img src="${capa}" alt="${titulo}"><p>${titulo}</p>`;
+  cartao.onclick = () => {
+    // Abre a página oficial do filme/série
+    const tipoLink = tipo === 'serie' ? 'tv' : 'movie';
+    window.open(`https://www.themoviedb.org/${tipoLink}/${item.id}`, '_blank');
+  };
   return cartao;
 }
 
-function mostrarPasta(tipo){
-  const lugarFilmes = document.getElementById("pasta-filmes");
-  const lugarSeries = document.getElementById("pasta-series");
-
+function mostrarPasta(tipo) {
+  abaAtual = tipo;
   document.getElementById("botao-todos").classList.remove("botao-ativo");
   document.getElementById("botao-filme").classList.remove("botao-ativo");
   document.getElementById("botao-serie").classList.remove("botao-ativo");
   document.getElementById("botao-" + tipo).classList.add("botao-ativo");
 
+  const lugarFilmes = document.getElementById("pasta-filmes");
+  const lugarSeries = document.getElementById("pasta-series");
   lugarFilmes.innerHTML = "";
   lugarSeries.innerHTML = "";
 
-  let qtdFilmes = 0;
-  let qtdSeries = 0;
+  if (tipo === 'todos' || tipo === 'filme') {
+    if (listaFilmes.length === 0) lugarFilmes.innerHTML = '<p class="vazio">Nenhum filme.</p>';
+    listaFilmes.forEach(f => lugarFilmes.appendChild(criarCartao(f, 'filme')));
+  }
+  if (tipo === 'todos' || tipo === 'serie') {
+    if (listaSeries.length === 0) lugarSeries.innerHTML = '<p class="vazio">Nenhuma série.</p>';
+    listaSeries.forEach(s => lugarSeries.appendChild(criarCartao(s, 'serie')));
+  }
+}
 
-  todosOsItens.forEach((item) => {
-    const serie = eSerie(item);
-    const cartao = criarCartao(item);
-
-    if (tipo === "todos") {
-      if (serie) { lugarSeries.appendChild(cartao); qtdSeries++; }
-      else { lugarFilmes.appendChild(cartao); qtdFilmes++; }
-    } else if (tipo === "filme" && !serie) {
-      lugarFilmes.appendChild(cartao); qtdFilmes++;
-    } else if (tipo === "serie" && serie) {
-      lugarSeries.appendChild(cartao); qtdSeries++;
-    }
+function buscarNaPasta() {
+  const texto = document.getElementById("campo-busca").value.toLowerCase();
+  const todosCartoes = document.querySelectorAll(".cartao-pasta");
+  todosCartoes.forEach(c => {
+    const titulo = c.querySelector("p").innerText.toLowerCase();
+    c.style.display = titulo.includes(texto) ? "block" : "none";
   });
-
-  if (tipo === "todos" || tipo === "filme") {
-    if (qtdFilmes === 0) lugarFilmes.innerHTML = '<p class="vazio">Nenhum filme nessa pasta.</p>';
-  }
-  if (tipo === "todos" || tipo === "serie") {
-    if (qtdSeries === 0) lugarSeries.innerHTML = '<p class="vazio">Nenhuma série nessa pasta.</p>';
-  }
 }
 
 document.addEventListener("DOMContentLoaded", carregarPasta);
