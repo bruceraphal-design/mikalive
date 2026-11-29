@@ -1,207 +1,75 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartBox - Raphael</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08090d">
+<title>SmartBox — Descubra o que assistir</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-  body{background:#0b0b12;color:#fff}
-  header{position:sticky;top:0;z-index:10;background:#0b0b12;padding:14px 16px;display:flex;gap:10px;align-items:center;border-bottom:1px solid #222}
-  .logo{font-size:24px;font-weight:900;white-space:nowrap}.logo span{color:#e50914}
-  .busca{flex:1;display:flex;gap:8px}
-  .busca input{flex:1;padding:11px 14px;border-radius:20px;border:1px solid #333;background:#1a1a26;color:#fff;outline:none}
-  .busca button{padding:11px 14px;border-radius:20px;border:none;background:#e50914;color:#fff;font-weight:bold;cursor:pointer}
-  .busca button.limpar{background:#333}
-  .hero{margin:16px;border-radius:16px;overflow:hidden;position:relative;min-height:220px;display:flex;align-items:flex-end;background:#222;background-size:cover;background-position:center}
-  .hero .txt{position:relative;z-index:1;padding:18px;width:100%;background:linear-gradient(transparent,rgba(0,0,0,.9))}
-  .hero h1{font-size:26px;line-height:1.2}.hero h1 span{color:#ff2a3a}
-  .hero p{font-size:13px;color:#ddd;margin:8px 0;line-height:1.4}
-  .hero .botoes{display:flex;gap:8px}
-  .hero .botoes button{padding:10px 16px;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
-  .aviso{background:#ffcc00;color:#000;margin:12px 16px;padding:10px;border-radius:10px;font-weight:bold;font-size:13px}
-  .secao{padding:18px 16px 0}
-  .secao h2{font-size:19px;margin-bottom:12px}
-  .apps{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
-  .apps div{min-width:110px;background:#1a1a26;border:1px solid #2a2a3a;border-radius:14px;padding:16px 8px;text-align:center;cursor:pointer}
-  .apps .icone{font-size:26px}.apps b{font-size:12px}
-  .filtros{display:flex;gap:8px;margin-bottom:12px}
-  .filtros button{padding:8px 14px;border-radius:20px;border:1px solid #444;background:transparent;color:#fff;cursor:pointer;font-weight:bold}
-  .filtros button.ativo{background:#e50914;border-color:#e50914}
-  .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  @media(min-width:600px){.grade{grid-template-columns:repeat(5,1fr)}}
-  .cartao{background:#1a1a26;border-radius:12px;overflow:hidden;cursor:pointer}
-  .cartao img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}
-  .cartao .info{padding:8px}.cartao b{font-size:12px;display:block;line-height:1.3}.cartao small{color:#aaa;font-size:11px}.nota{color:#ffcc00;font-size:11px;font-weight:bold;margin-top:3px}
-  .vazio{color:#aaa;font-size:13px}
-  /* Detalhe organizado - abre embaixo, não flutua */
-  #detalhe{display:none;margin:16px;background:#16161f;border:1px solid #333;border-radius:16px;overflow:hidden}
-  #detalhe img{width:100%;height:200px;object-fit:cover}
-  #detalhe .c{padding:16px}
-  #detalhe h3{font-size:20px;margin-bottom:8px}
-  #detalhe p{color:#ccc;font-size:13px;line-height:1.5}
-  #detalhe .acoes{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-  #detalhe .acoes button{flex:1;padding:12px;border-radius:10px;border:none;font-weight:bold;cursor:pointer}
+:root{--bg:#08090d;--panel:#151720;--muted:#a5a8b5;--accent:#e50914;--line:#272a35;--white:#f8f8fb}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--white);font:16px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:rgba(8,9,13,.88);backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}
+.nav{max-width:1440px;margin:auto;display:flex;align-items:center;gap:28px;padding:15px 4.5%}.brand{font-size:23px;font-weight:900;letter-spacing:-1px;white-space:nowrap}.brand span{color:var(--accent)}
+nav{display:flex;gap:18px}nav button{background:none;border:0;color:#b7b8c2;font-weight:650;padding:8px 2px}nav button:hover,nav button.active{color:#fff}
+.search{margin-left:auto;display:flex;gap:8px;min-width:250px}.search input{min-width:0;flex:1;background:#191b24;border:1px solid #303341;color:white;border-radius:12px;padding:10px 14px;outline:none}.search input:focus{border-color:#777}.search button{border:0;border-radius:12px;background:var(--accent);color:#fff;padding:10px 15px;font-weight:750}
+main{max-width:1440px;margin:auto}.hero{min-height:480px;margin:20px 4.5% 34px;border-radius:24px;overflow:hidden;background:#20222a center/cover no-repeat;position:relative;display:flex;align-items:flex-end}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08090d 0%,rgba(8,9,13,.72) 42%,rgba(8,9,13,.05) 100%),linear-gradient(0deg,#08090d 0%,transparent 65%)}.hero-content{position:relative;max-width:700px;padding:48px 42px}.eyebrow{color:#ff6b72;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:800}.hero h1{font-size:clamp(30px,4.2vw,58px);line-height:1.1;margin:12px 0}.hero p{color:#e0e0e5;max-width:600px}.hero-actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800}.primary{background:var(--accent);color:#fff}.secondary{background:#ffffff18;color:white;border:1px solid #ffffff25}.btn:hover{filter:brightness(1.12)}
+.section{padding:0 4.5%;margin:30px 0}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.section h2{font-size:22px;letter-spacing:-.4px}.hint{color:var(--muted);font-size:13px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.pill{background:#191b24;color:#c6c7d1;border:1px solid #303341;border-radius:30px;padding:8px 15px;font-weight:700}.pill.active,.pill:hover{background:var(--accent);color:white;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}.card{background:var(--panel);border:1px solid #ffffff0d;border-radius:15px;overflow:hidden;transition:transform .2s,border-color .2s;cursor:pointer;min-width:0}.card:hover{transform:translateY(-5px);border-color:#ffffff40}.poster{width:100%;aspect-ratio:2/3;display:block;object-fit:cover;background:#242632}.card-info{padding:11px 12px 13px}.card-title{font-weight:750;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{color:var(--muted);font-size:12px;margin-top:4px}.rating{color:#ffce56;font-weight:800;margin-top:5px;font-size:12px}.apps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.app{background:linear-gradient(135deg,#1c1e29,#11131a);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;align-items:center;gap:12px;min-height:80px;transition:.2s}.app:hover{border-color:#ffffff45;transform:translateY(-2px)}.app-icon{font-size:27px}.app-name{font-weight:750}.status{color:var(--muted);text-align:center;padding:30px 10px}.details{display:none;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin:24px 4.5%;scroll-margin-top:90px}.details.open{display:grid;grid-template-columns:minmax(180px,280px) 1fr}.details img{width:100%;height:100%;min-height:260px;object-fit:cover}.details-content{padding:24px}.details h2{font-size:26px;margin-bottom:10px}.details p{color:#c4c6d1}.detail-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}footer{border-top:1px solid var(--line);padding:24px 4.5%;color:var(--muted);font-size:13px;margin-top:45px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.apps{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{min-height:400px}}
+@media(max-width:760px){.nav{padding:12px 4%;gap:12px;flex-wrap:wrap}nav{order:3;width:100%;overflow:auto}.search{min-width:0;width:100%;order:2;margin:0}.brand{order:1}.hero{margin:14px 4%;min-height:350px;border-radius:18px}.hero-content{padding:28px 22px}.section{padding:0 4%;margin:24px 0}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.apps{grid-template-columns:repeat(2,minmax(0,1fr))}.card-info{padding:8px}.card-title{font-size:12px}.details{margin:20px 4%}.details.open{grid-template-columns:1fr}.details img{height:240px;min-height:0}.details-content{padding:18px}}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.apps{grid-template-columns:1fr 1fr}.hero{min-height:300px}.hero h1{font-size:30px}}
+:focus-visible{outline:3px solid #62e6b1;outline-offset:3px}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="logo">SMART<span>BOX</span></div>
-  <div class="busca">
-    <input id="campo-busca" placeholder="Buscar filme ou série...">
-    <button onclick="pesquisa()">Buscar</button>
-    <button class="limpar" onclick="limpar()">✖</button>
-  </div>
-</header>
-
-<div class="aviso" id="aviso-api">⚠️ Cole sua Chave da API lá embaixo no código</div>
-
-<div class="hero" id="hero">
-  <div class="txt">
-    <h1>Bem-vindo, <span>Raphael</span></h1>
-    <p id="hero-desc">O que vamos assistir hoje?</p>
-    <div class="botoes">
-      <button style="background:#e50914;color:#fff" onclick="trailerHero()">▶ Trailer</button>
-      <button style="background:#fff;color:#000" onclick="ondeHero()">Onde Assistir</button>
-    </div>
-  </div>
-</div>
-
-<div id="detalhe">
-  <img id="d-capa">
-  <div class="c">
-    <h3 id="d-titulo"></h3>
-    <p id="d-desc"></p>
-    <div class="acoes">
-      <button style="background:#e50914;color:#fff" id="d-trailer">▶ Trailer</button>
-      <button style="background:#fff;color:#000" id="d-onde">Onde Assistir</button>
-      <button style="background:#333;color:#fff" onclick="fecharDetalhe()">Fechar ✖</button>
-    </div>
-  </div>
-</div>
-
-<div class="secao">
-  <h2>📺 Aplicativos</h2>
-  <div class="apps">
-    <div onclick="window.open('https://www.netflix.com','_blank')"><div class="icone">🎬</div><b>Netflix</b></div>
-    <div onclick="window.open('https://www.primevideo.com','_blank')"><div class="icone">📦</div><b>Prime</b></div>
-    <div onclick="window.open('https://www.max.com','_blank')"><div class="icone">🟣</div><b>Max</b></div>
-    <div onclick="window.open('https://www.disneyplus.com','_blank')"><div class="icone">✨</div><b>Disney+</b></div>
-    <div onclick="window.open('https://pluto.tv','_blank')"><div class="icone">📡</div><b>Pluto Grátis</b></div>
-  </div>
-</div>
-
-<div class="secao">
-  <h2 id="titulo-resultado">🔥 Em Alta Hoje</h2>
-  <div class="filtros">
-    <button id="f-todos" class="ativo" onclick="filtrar('todos')">Todos</button>
-    <button id="f-filme" onclick="filtrar('filme')">🎬 Filmes</button>
-    <button id="f-serie" onclick="filtrar('serie')">📺 Séries</button>
-  </div>
-  <div id="lista-principal" class="grade"><p class="vazio">Carregando...</p></div>
-</div>
-
-<div class="secao">
-  <h2>🎬 Filmes Populares</h2>
-  <div id="lista-filmes" class="grade"></div>
-</div>
-
-<div class="secao" style="padding-bottom:30px">
-  <h2>📺 Séries Populares</h2>
-  <div id="lista-series" class="grade"></div>
-</div>
-
+<header><div class="nav">
+<a class="brand" href="#">SMART<span>BOX</span></a>
+<nav aria-label="Categorias"><button class="active" data-filter="all">Início</button><button data-filter="movie">Filmes</button><button data-filter="tv">Séries</button></nav>
+<form class="search" id="search-form"><input id="search-input" type="search" placeholder="Buscar filme ou série..." aria-label="Buscar"><button type="submit">Buscar</button></form>
+</div></header>
+<main>
+<section class="hero" id="hero"><div class="hero-content"><div class="eyebrow">Seleção SmartBox</div><h1 id="hero-title">Descubra sua próxima história</h1><p id="hero-desc">Explore filmes e séries populares, encontre trailers e saiba onde assistir.</p><div class="hero-actions"><button class="btn primary" id="hero-trailer">▶ Trailer</button><button class="btn secondary" id="hero-watch">Onde assistir</button></div></div></section>
+<section class="section"><div class="section-head"><h2>Aplicativos</h2><span class="hint">Seus serviços favoritos</span></div><div class="apps">
+<a class="app" href="https://www.netflix.com" target="_blank" rel="noopener noreferrer"><span class="app-icon">🎬</span><span class="app-name">Netflix</span></a>
+<a class="app" href="https://www.primevideo.com" target="_blank" rel="noopener noreferrer"><span class="app-icon">📦</span><span class="app-name">Prime Video</span></a>
+<a class="app" href="https://www.max.com" target="_blank" rel="noopener noreferrer"><span class="app-icon">🟣</span><span class="app-name">Max</span></a>
+<a class="app" href="https://www.disneyplus.com" target="_blank" rel="noopener noreferrer"><span class="app-icon">✨</span><span class="app-name">Disney+</span></a>
+<a class="app" href="https://pluto.tv" target="_blank" rel="noopener noreferrer"><span class="app-icon">📡</span><span class="app-name">Pluto TV</span></a>
+</div></section>
+<section class="section"><div class="section-head"><h2 id="results-title">🔥 Em alta</h2><span class="hint" id="results-hint">Explore os títulos populares</span></div><div class="pills"><button class="pill active" data-filter="all">Todos</button><button class="pill" data-filter="movie">🎬 Filmes</button><button class="pill" data-filter="tv">📺 Séries</button></div><div class="grid" id="main-grid"><p class="status">Carregando títulos…</p></div></section>
+<section class="section"><div class="section-head"><h2>🎬 Filmes populares</h2></div><div class="grid" id="movie-grid"><p class="status">Carregando…</p></div></section>
+<section class="section"><div class="section-head"><h2>📺 Séries populares</h2></div><div class="grid" id="tv-grid"><p class="status">Carregando…</p></div></section>
+<section class="details" id="details"><img id="detail-image" alt=""><div class="details-content"><h2 id="detail-title"></h2><p id="detail-desc"></p><div class="detail-actions"><button class="btn primary" id="detail-trailer">▶ Trailer</button><button class="btn secondary" id="detail-watch">Onde assistir</button><button class="btn secondary" id="detail-close">Fechar</button></div></div></section>
+</main><footer> <strong>SmartBox</strong> · Descubra, explore e escolha o que assistir.</footer>
 <script>
-const CHAVE_TMDB = "98e3a8f3429bfffc11e88842eb0d338e";
-
-let filmes=[], series=[], emAlta=[], filmeHero=null, filtro='todos';
-
-function semDuplicar(lista){
-  const vistos=new Set(); return lista.filter(i=>{ if(vistos.has(i.id)) return false; vistos.add(i.id); return true; });
-}
-async function carregar(){
-  if(!CHAVE_TMDB || CHAVE_TMDB==="COLOQUE_SUA_CHAVE_AQUI") return;
-  document.getElementById("aviso-api").style.display="none";
-  try{
-    const r1=await fetch(`https://api.themoviedb.org/3/trending/all/day?api_key=${CHAVE_TMDB}&language=pt-BR`);
-    emAlta=semDuplicar((await r1.json()).results||[]).filter(x=>x.media_type==='movie'||x.media_type==='tv');
-    const r2=await fetch(`https://api.themoviedb.org/3/movie/popular?api_key=${CHAVE_TMDB}&language=pt-BR&page=1`);
-    filmes=semDuplicar((await r2.json()).results||[]);
-    const r3=await fetch(`https://api.themoviedb.org/3/tv/popular?api_key=${CHAVE_TMDB}&language=pt-BR&page=1`);
-    series=semDuplicar((await r3.json()).results||[]);
-    filmeHero=emAlta.find(x=>x.backdrop_path)||emAlta[0];
-    if(filmeHero){
-      document.getElementById("hero").style.backgroundImage=`url(https://image.tmdb.org/t/p/w780${filmeHero.backdrop_path})`;
-      document.getElementById("hero").querySelector("h1").innerHTML=`Bem-vindo, <span>Raphael</span><br>${filmeHero.title||filmeHero.name}`;
-      document.getElementById("hero-desc").innerText=(filmeHero.overview||"").slice(0,140)+"...";
-    }
-    mostrarPrincipal(); mostrar(filmes,'filme',"lista-filmes"); mostrar(series,'serie',"lista-series");
-  }catch(e){}
-}
-function cartao(item,tipo){
-  if(!tipo) tipo=item.media_type==='tv'?'serie':'filme';
-  const titulo=item.title||item.name||"Sem título";
-  const ano=(item.release_date||item.first_air_date||"").slice(0,4);
-  const capa=item.poster_path?`https://image.tmdb.org/t/p/w500${item.poster_path}`:"https://via.placeholder.com/300x450?text=Sem+Capa";
-  const d=document.createElement("div"); d.className="cartao";
-  d.innerHTML=`<img src="${capa}" loading="lazy"><div class="info"><b>${titulo}</b><small>${tipo==='serie'?'📺 Série':'🎬 Filme'} • ${ano}</small><div class="nota">⭐ ${(item.vote_average||0).toFixed(1)}</div></div>`;
-  d.onclick=()=>abrir(item,tipo);
-  return d;
-}
-function mostrarPrincipal(){
-  const el=document.getElementById("lista-principal"); el.innerHTML="";
-  const lista=filtro==='filme'?filmes:filtro==='serie'?series:emAlta;
-  lista.slice(0,12).forEach(i=>el.appendChild(cartao(i)));
-}
-function mostrar(lista,tipo,id){
-  const el=document.getElementById(id); el.innerHTML="";
-  lista.slice(0,9).forEach(i=>el.appendChild(cartao(i,tipo)));
-}
-function filtrar(t){
-  filtro=t;
-  ["todos","filme","serie"].forEach(x=>document.getElementById("f-"+x).classList.remove("ativo"));
-  document.getElementById("f-"+t).classList.add("ativo");
-  document.getElementById("titulo-resultado").innerText=t==='filme'?"🎬 Filmes":t==='serie'?"📺 Séries":"🔥 Em Alta Hoje";
-  mostrarPrincipal();
-}
-async function pesquisa(){
-  const texto=document.getElementById("campo-busca").value.trim();
-  if(!texto) return limpar();
-  document.getElementById("titulo-resultado").innerText=`🔍 "${texto}"`;
-  const el=document.getElementById("lista-principal"); el.innerHTML='<p class="vazio">Procurando...</p>';
-  const q=encodeURIComponent(texto);
-  const [rf,rs]=await Promise.all([
-    fetch(`https://api.themoviedb.org/3/search/movie?api_key=${CHAVE_TMDB}&language=pt-BR&query=${q}`),
-    fetch(`https://api.themoviedb.org/3/search/tv?api_key=${CHAVE_TMDB}&language=pt-BR&query=${q}`)
-  ]);
-  const df=await rf.json(); const ds=await rs.json();
-  const res=semDuplicar([...(df.results||[]).map(x=>({...x,media_type:'movie'})), ...(ds.results||[]).map(x=>({...x,media_type:'tv'}))]);
-  el.innerHTML="";
-  if(!res.length) el.innerHTML='<p class="vazio">Não achei. Tenta outro nome.</p>';
-  res.slice(0,12).forEach(i=>el.appendChild(cartao(i)));
-  document.getElementById("detalhe").scrollIntoView({behavior:'smooth'});
-}
-function limpar(){
-  document.getElementById("campo-busca").value="";
-  document.getElementById("titulo-resultado").innerText="🔥 Em Alta Hoje";
-  filtrar('todos');
-}
-document.getElementById("campo-busca").addEventListener("keydown",e=>{if(e.key==="Enter") pesquisa();});
-function abrir(item,tipo){
-  document.getElementById("d-titulo").innerText=(item.title||item.name)+" ("+(item.release_date||item.first_air_date||"").slice(0,4)+")";
-  document.getElementById("d-desc").innerText=item.overview||"Sem descrição.";
-  document.getElementById("d-capa").src=item.backdrop_path?`https://image.tmdb.org/t/p/w780${item.backdrop_path}`:(item.poster_path?`https://image.tmdb.org/t/p/w500${item.poster_path}`:"");
-  const nome=item.title||item.name;
-  document.getElementById("d-trailer").onclick=()=>window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(nome+" trailer oficial")}`,"_blank");
-  document.getElementById("d-onde").onclick=()=>window.open(`https://www.justwatch.com/br/search?q=${encodeURIComponent(nome)}`,"_blank");
-  document.getElementById("detalhe").style.display="block";
-  document.getElementById("detalhe").scrollIntoView({behavior:'smooth'});
-}
-function fecharDetalhe(){ document.getElementById("detalhe").style.display="none"; }
-function trailerHero(){ if(filmeHero) window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent((filmeHero.title||filmeHero.name)+" trailer oficial")}`,"_blank"); }
-function ondeHero(){ if(filmeHero) window.open(`https://www.justwatch.com/br/search?q=${encodeURIComponent(filmeHero.title||filmeHero.name)}`,"_blank"); }
-document.addEventListener("DOMContentLoaded",carregar);
+/* Nota: chave TMDB pública no navegador; em uma aplicação comercial, mova-a para um backend. */
+const API_KEY = "98e3a8f3429bfffc11e88842eb0d338e";
+const API = "https://api.themoviedb.org/3";
+const IMG = "https://image.tmdb.org/t/p/";
+const state={trending:[],movies:[],series:[],featured:null,filter:"all"};
+const $=id=>document.getElementById(id);
+function unique(items){const seen=new Set();return items.filter(x=>!seen.has(x.id)&&seen.add(x.id));}
+async function request(path){const response=await fetch(API+path);if(!response.ok)throw new Error("API respondeu "+response.status);return response.json();}
+function titleOf(item){return item.title||item.name||"Título desconhecido";}
+function yearOf(item){return (item.release_date||item.first_air_date||"").slice(0,4);}
+function posterOf(item){return item.poster_path?IMG+"w500"+item.poster_path:"";}
+function createCard(item,type){const card=document.createElement("article");card.className="card";card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label","Detalhes: "+titleOf(item));
+const img=document.createElement("img");img.className="poster";img.loading="lazy";img.alt="Poster de "+titleOf(item);img.src=posterOf(item)||"https://placehold.co/500x750/171923/ffffff?text=Sem+poster";
+const info=document.createElement("div");info.className="card-info";const title=document.createElement("div");title.className="card-title";title.textContent=titleOf(item);const meta=document.createElement("div");meta.className="meta";meta.textContent=(type==="tv"?"Série":"Filme")+" · "+(yearOf(item)||"Ano desconhecido");const rating=document.createElement("div");rating.className="rating";rating.textContent="★ "+Number(item.vote_average||0).toFixed(1);
+info.append(title,meta,rating);card.append(img,info);card.addEventListener("click",()=>showDetails(item,type));card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showDetails(item,type);}});return card;}
+function render(target,items,type){const el=$(target);el.replaceChildren();if(!items.length){const p=document.createElement("p");p.className="status";p.textContent="Nenhum título encontrado.";el.append(p);return;}items.forEach(item=>el.append(createCard(item,type||item.media_type||"movie")));}
+function renderMain(){let list=state.filter==="movie"?state.movies:state.filter==="tv"?state.series:state.trending;render("main-grid",list.slice(0,12));}
+function setFilter(filter){state.filter=filter;document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter===filter));$("results-title").textContent=filter==="movie"?"🎬 Filmes":filter==="tv"?"📺 Séries":"🔥 Em alta";$("results-hint").textContent="Explore os títulos populares";renderMain();}
+function searchResults(items){$("results-title").textContent="🔎 Resultados da pesquisa";$("results-hint").textContent=items.length+" títulos encontrados";render("main-grid",items.slice(0,18));}
+function watchUrl(name){return "https://www.justwatch.com/br/search?q="+encodeURIComponent(name);}
+function trailerUrl(name){return "https://www.youtube.com/results?search_query="+encodeURIComponent(name+" trailer oficial");}
+function showDetails(item,type){const name=titleOf(item);$("detail-title").textContent=name+" "+(yearOf(item)?"("+yearOf(item)+")":"");$("detail-desc").textContent=item.overview||"Sinopse indisponível.";const image=$("detail-image");image.src=item.backdrop_path?IMG+"w780"+item.backdrop_path:posterOf(item);image.alt="Imagem de "+name;$("detail-trailer").onclick=()=>window.open(trailerUrl(name),"_blank","noopener");$("detail-watch").onclick=()=>window.open(watchUrl(name),"_blank","noopener");$("details").classList.add("open");$("details").scrollIntoView({behavior:"smooth",block:"center"});}
+function clearSearch(){ $("search-input").value="";setFilter("all");}
+async function search(event){if(event)event.preventDefault();const q=$("search-input").value.trim();if(!q){clearSearch();return;}const grid=$("main-grid");grid.replaceChildren();const loading=document.createElement("p");loading.className="status";loading.textContent="Buscando…";grid.append(loading);try{const [movies,shows]=await Promise.all([request("/search/movie?language=pt-BR&query="+encodeURIComponent(q)),request("/search/tv?language=pt-BR&query="+encodeURIComponent(q))]);const combined=unique([...(movies.results||[]).map(x=>({...x,media_type:"movie"})),...(shows.results||[]).map(x=>({...x,media_type:"tv"}))]);searchResults(combined);}catch(error){showError("main-grid","Não foi possível buscar. Verifique sua conexão e tente novamente.");console.error(error);}}
+function showError(id,msg){const el=$(id);el.replaceChildren();const p=document.createElement("p");p.className="status";p.textContent=msg;el.append(p);}
+async function load(){try{const [trending,movies,series]=await Promise.all([request("/trending/all/day?language=pt-BR"),request("/movie/popular?language=pt-BR&page=1"),request("/tv/popular?language=pt-BR&page=1")]);state.trending=unique((trending.results||[]).filter(x=>x.media_type==="movie"||x.media_type==="tv"));state.movies=movies.results||[];state.series=series.results||[];state.featured=state.trending.find(x=>x.backdrop_path)||state.trending[0]||null;if(state.featured){const hero=$("hero");if(state.featured.backdrop_path)hero.style.backgroundImage="url("+IMG+"w1280"+state.featured.backdrop_path+")";$("hero-title").textContent=titleOf(state.featured);$("hero-desc").textContent=state.featured.overview||"Descubra esse título.";const name=titleOf(state.featured);$("hero-trailer").onclick=()=>window.open(trailerUrl(name),"_blank","noopener");$("hero-watch").onclick=()=>window.open(watchUrl(name),"_blank","noopener");}renderMain();render("movie-grid",state.movies.slice(0,12),"movie");render("tv-grid",state.series.slice(0,12),"tv");}catch(error){console.error(error);showError("main-grid","Não foi possível carregar os títulos. Tente novamente mais tarde.");showError("movie-grid","Falha no carregamento.");showError("tv-grid","Falha no carregamento.");}}
+document.querySelectorAll("[data-filter]").forEach(btn=>btn.addEventListener("click",()=>{if($("search-input").value.trim()) $("search-input").value="";setFilter(btn.dataset.filter);}));
+$("search-form").addEventListener("submit",search);$("detail-close").addEventListener("click",()=> $("details").classList.remove("open"));load();
 </script>
-</body>
-</html>
+</body></html>
