@@ -1,942 +1,214 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmartBox - TV do Rafael</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box
-        }
-
-        :root {
-            --roxo: #A855F7;
-            --roxo2: #7C3AED;
-            --verde: #22C55E
-        }
-
-        body {
-            color: #fff;
-            font-family: Arial, Helvetica, sans-serif;
-            max-width: 1280px;
-            margin: 0 auto;
-            min-height: 100vh;
-            overflow-x: hidden;
-            background-color: #05020F;
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-attachment: fixed
-        }
-
-        body.fundo-cinema {
-            background-image: linear-gradient(90deg, rgba(5, 2, 15, .97) 0%, rgba(5, 2, 15, .82) 38%, rgba(5, 2, 15, .35) 68%, rgba(5, 2, 15, .55) 100%), linear-gradient(to bottom, rgba(5, 2, 15, .15) 0%, rgba(5, 2, 15, .55) 65%, #05020F 100%), url('fundo2.jpg')
-        }
-
-        body.fundo-preto {
-            background-image: none;
-            background-color: #000
-        }
-
-        body.fundo-azul {
-            background-image: none;
-            background-color: #001a33
-        }
-
-        body.fundo-verde {
-            background-image: none;
-            background-color: #002d1a
-        }
-
-        header {
-            padding: 18px 20px 0;
-            position: relative;
-            z-index: 1
-        }
-
-        .topo {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap
-        }
-
-        .logo {
-            font-size: 26px;
-            font-weight: 900;
-            display: flex;
-            align-items: center;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, .9)
-        }
-
-        .logo b {
-            color: var(--roxo)
-        }
-
-        .icone-play {
-            background: var(--roxo2);
-            color: #fff;
-            border-radius: 10px;
-            padding: 6px 11px;
-            font-size: 18px;
-            margin-right: 8px
-        }
-
-        .filtros {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap
-        }
-
-        .filtros button,
-        #btnConfig {
-            background: rgba(255, 255, 255, .10);
-            backdrop-filter: blur(6px);
-            color: #DDD6FE;
-            border: 1px solid rgba(255, 255, 255, .20);
-            padding: 10px 18px;
-            border-radius: 999px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: .2s
-        }
-
-        .filtros button:hover,
-        #btnConfig:hover {
-            background: rgba(255, 255, 255, .22);
-            transform: translateY(-1px)
-        }
-
-        .filtros button.ativo {
-            background: var(--roxo);
-            color: #fff;
-            border-color: var(--roxo);
-            box-shadow: 0 4px 16px rgba(168, 85, 247, .55)
-        }
-
-        .filtros button:focus,
-        #btnConfig:focus,
-        .app:focus {
-            outline: 3px solid var(--verde);
-            outline-offset: 2px
-        }
-
-        .hero {
-            padding: 32px 6px 20px
-        }
-
-        .hero h1 {
-            font-size: 44px;
-            line-height: 1.1;
-            text-shadow: 0 4px 14px rgba(0, 0, 0, .9)
-        }
-
-        .hero h1 .roxo {
-            color: var(--roxo)
-        }
-
-        .hero p {
-            color: #E2E8F0;
-            font-size: 16px;
-            margin-top: 10px
-        }
-
-        .online {
-            display: inline-block;
-            margin-top: 16px;
-            background: rgba(168, 85, 247, .35);
-            border: 1px solid rgba(168, 85, 247, .8);
-            color: #E9D5FF;
-            padding: 9px 17px;
-            border-radius: 999px;
-            font-size: 14px;
-            font-weight: bold
-        }
-
-        .bolinha {
-            color: var(--verde)
-        }
-
-        .titulo-secao {
-            padding: 18px 20px 4px;
-            font-size: 20px
-        }
-
-        .titulo-secao small {
-            display: block;
-            font-size: 13px;
-            color: #94A3B8;
-            font-weight: normal;
-            margin-top: 4px
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-            padding: 10px 20px
-        }
-
-        .grid.pequeno .app {
-            height: 78px
-        }
-
-        .grid.pequeno .lado-texto b {
-            font-size: 16px
-        }
-
-        .grid.grande .app {
-            height: 132px
-        }
-
-        .grid.grande .lado-texto b {
-            font-size: 24px
-        }
-
-        .app {
-            height: 104px;
-            border-radius: 18px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: #fff;
-            padding: 14px 16px;
-            position: relative;
-            overflow: hidden;
-            border: 2px solid rgba(255, 255, 255, .30);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, .55);
-            background-size: cover;
-            background-position: center;
-            transition: .2s
-        }
-
-        .app:hover {
-            transform: scale(1.03)
-        }
-
-        .app::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(90deg, rgba(0, 0, 0, .78) 0%, rgba(0, 0, 0, .38) 55%, rgba(0, 0, 0, .18) 100%);
-            z-index: 0
-        }
-
-        .app>* {
-            position: relative;
-            z-index: 1
-        }
-
-        .lado-logo {
-            width: 64px;
-            min-width: 64px;
-            text-align: center
-        }
-
-        .lado-texto {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 3px
-        }
-
-        .lado-texto b {
-            font-size: 20px;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, .7)
-        }
-
-        .sub {
-            font-size: 13px;
-            opacity: .92
-        }
-
-        .seta {
-            font-size: 30px
-        }
-
-        /* Cores dos apps */
-        .netflix {
-            background-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, .6) 60%, rgba(0, 0, 0, .2) 100%), url('https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=600')
-        }
-
-        .logo-netflix {
-            color: #E50914;
-            font-size: 54px;
-            font-weight: 900;
-            line-height: 1
-        }
-
-        .hbo {
-            background: #1E40AF
-        }
-
-        .logo-hbo {
-            color: #fff;
-            font-weight: 900;
-            font-size: 20px;
-            line-height: 1
-        }
-
-        .youtube {
-            background: #fff
-        }
-
-        .youtube .lado-texto b {
-            color: #000;
-            text-shadow: none
-        }
-
-        .youtube .sub {
-            color: #444
-        }
-
-        .youtube .seta {
-            color: #000
-        }
-
-        .youtube::before {
-            background: none
-        }
-
-        .logo-youtube {
-            color: #fff;
-            background: #FF0000;
-            border-radius: 12px;
-            padding: 9px 14px;
-            font-size: 20px
-        }
-
-        .disney {
-            background: #0A1E5A
-        }
-
-        .logo-disney {
-            color: #fff;
-            font-style: italic;
-            font-weight: 700;
-            font-size: 22px
-        }
-
-        .globo {
-            background: #9D0039
-        }
-
-        .logo-globo {
-            color: #fff;
-            font-weight: 700;
-            font-size: 18px;
-            line-height: 1
-        }
-
-        .logo-globo b {
-            color: #FFD700
-        }
-
-        .prime {
-            background: #0369A1
-        }
-
-        .logo-prime {
-            color: #fff;
-            font-weight: 700;
-            font-size: 18px;
-            line-height: 1.2
-        }
-
-        .spotify {
-            background: #052E16
-        }
-
-        .logo-spotify {
-            color: #1DB954;
-            background: #000;
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 26px
-        }
-
-        .icone-grande {
-            font-size: 36px
-        }
-
-        .iptv {
-            background: #4C1D95
-        }
-
-        .jogos {
-            background: #334155
-        }
-
-        /* FILMES DA API */
-        #listaFilmes {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 14px;
-            padding: 10px 20px
-        }
-
-        .card-filme {
-            background: #14101f;
-            border: 1px solid rgba(255, 255, 255, .15);
-            border-radius: 16px;
-            overflow: hidden;
-            cursor: pointer;
-            text-align: left;
-            color: #fff;
-            transition: .2s
-        }
-
-        .card-filme:hover {
-            transform: scale(1.03);
-            border-color: var(--roxo)
-        }
-
-        .card-filme img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            display: block;
-            background: #222
-        }
-
-        .card-filme .info {
-            padding: 12px
-        }
-
-        .card-filme b {
-            font-size: 15px;
-            display: block;
-            line-height: 1.3
-        }
-
-        .card-filme span {
-            font-size: 12px;
-            color: #94A3B8
-        }
-
-        .card-filme .nota {
-            color: #FFD700;
-            font-weight: bold
-        }
-
-        .aviso-api {
-            background: rgba(168, 85, 247, .15);
-            border: 1px dashed var(--roxo);
-            border-radius: 14px;
-            padding: 16px;
-            margin: 10px 20px;
-            font-size: 14px;
-            line-height: 1.5
-        }
-
-        .dica {
-            text-align: center;
-            padding: 12px 10px 8px;
-            font-size: 13px;
-            color: #E2E8F0
-        }
-
-        .dica b {
-            background: #1F2937;
-            padding: 3px 9px;
-            border-radius: 6px
-        }
-
-        footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            padding: 13px 20px;
-            border-top: 1px solid rgba(255, 255, 255, .15);
-            font-size: 13px;
-            color: #CBD5E1
-        }
-
-        footer b {
-            color: var(--roxo)
-        }
-
-        /* MODAL */
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, .85);
-            backdrop-filter: blur(4px);
-            align-items: center;
-            justify-content: center;
-            z-index: 99;
-            padding: 14px
-        }
-
-        .modal.aberto {
-            display: flex
-        }
-
-        .modal-caixa {
-            background: linear-gradient(180deg, #2A2A2A, #151515);
-            padding: 22px;
-            border-radius: 20px;
-            text-align: center;
-            width: 100%;
-            max-width: 460px;
-            max-height: 92vh;
-            overflow-y: auto;
-            border: 1.5px solid rgba(168, 85, 247, .5)
-        }
-
-        .modal-caixa h2 {
-            margin-bottom: 6px;
-            font-size: 22px
-        }
-
-        .aviso {
-            font-size: 13px;
-            color: #94A3B8;
-            margin-bottom: 8px
-        }
-
-        .rotulo {
-            text-align: left;
-            font-size: 14px;
-            color: #E2E8F0;
-            margin-top: 16px;
-            font-weight: bold
-        }
-
-        .rotulo small {
-            color: #94A3B8;
-            font-weight: normal
-        }
-
-        #inputNome,
-        #inputApi {
-            width: 100%;
-            padding: 13px;
-            border-radius: 12px;
-            border: 2px solid #444;
-            background: #111;
-            color: #fff;
-            font-size: 15px;
-            margin: 7px 0
-        }
-
-        #inputNome:focus,
-        #inputApi:focus {
-            border-color: var(--verde);
-            outline: none
-        }
-
-        .modal-caixa button {
-            display: block;
-            width: 100%;
-            margin: 7px 0;
-            padding: 12px;
-            border-radius: 12px;
-            border: none;
-            font-size: 15px;
-            cursor: pointer;
-            font-weight: bold
-        }
-
-        .linha-botoes {
-            display: flex;
-            gap: 7px;
-            flex-wrap: wrap
-        }
-
-        .linha-botoes button {
-            flex: 1;
-            background: #333;
-            color: #fff
-        }
-
-        .linha-botoes button.selecionado {
-            background: var(--roxo);
-            color: #fff
-        }
-
-        #btnSalvarNome,
-        #btnSalvarApi {
-            background: var(--verde);
-            color: #000
-        }
-
-        #btnFiltros {
-            background: var(--roxo2);
-            color: #fff
-        }
-
-        #btnResetar {
-            background: #444;
-            color: #fff
-        }
-
-        #btnFechar {
-            background: #E50914;
-            color: #fff
-        }
-
-        .status-ok {
-            color: var(--verde);
-            font-size: 13px;
-            margin-top: 6px;
-            min-height: 18px
-        }
-
-        @media(max-width:700px) {
-            .grid {
-                grid-template-columns: 1fr 1fr
-            }
-
-            #listaFilmes {
-                grid-template-columns: 1fr 1fr
-            }
-
-            .hero h1 {
-                font-size: 32px
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartBox - Raphael</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{color:#fff;min-height:100vh;background:#000 url('fundo2.jpg') no-repeat center center fixed;background-size:cover}
+  body::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:-1}
+  header{display:flex;justify-content:space-between;align-items:center;padding:18px 30px}
+  .logo{font-size:28px;font-weight:900}.logo span{color:#e50914}
+  .busca input{padding:10px 16px;border-radius:20px;border:none;width:280px;background:rgba(255,255,255,.15);color:#fff;outline:none}
+  .busca input::placeholder{color:#ddd}
+  .hero{padding:40px 30px 10px}
+  .hero h1{font-size:42px}.hero h1 span{color:#e50914}
+  .hero p{margin-top:8px;color:#ddd}
+  .hero button{margin-top:16px;padding:12px 22px;border:none;border-radius:8px;background:#e50914;color:#fff;font-weight:bold;cursor:pointer;font-size:16px}
+  h2{padding:20px 30px 10px;font-size:22px}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;padding:0 30px}
+  .app{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:22px 10px;text-align:center;cursor:pointer;backdrop-filter:blur(8px)}
+  .app:hover{transform:scale(1.05);background:rgba(255,255,255,.22)}
+  .app .icone{font-size:38px;margin-bottom:8px}
+  .app b{font-size:15px}
+  .aviso-api{background:#ffcc00;color:#000;padding:10px 16px;border-radius:10px;margin:10px 30px;font-weight:bold;font-size:14px}
+  .em-destaque{padding:0 30px 20px;color:#ccc}
+
+  /* ================= PASTA DENTRO DO SITE - NOVO - NÃO MEXER NO DE CIMA ================= */
+  #pasta-dentro-do-site{margin:20px 30px 40px;padding:20px;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.25);border-radius:18px;backdrop-filter:blur(10px)}
+  #pasta-dentro-do-site h2{padding:0 0 12px}
+  #pasta-dentro-do-site .sub{color:#ccc;font-size:14px;margin-bottom:14px}
+  .botoes-pasta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .botoes-pasta button{padding:10px 18px;border-radius:20px;border:1px solid #fff;background:transparent;color:#fff;cursor:pointer;font-weight:bold}
+  .botoes-pasta button.botao-ativo{background:#e50914;border-color:#e50914}
+  .titulo-pasta{font-size:18px;margin:16px 0 10px}
+  .grade-pasta{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+  .cartao-pasta{background:rgba(255,255,255,.1);border-radius:12px;overflow:hidden;text-align:center;padding-bottom:8px}
+  .cartao-pasta img{width:100%;height:190px;object-fit:cover;display:block;background:#222}
+  .cartao-pasta p{font-size:13px;padding:8px 6px 0;line-height:1.3}
+  .vazio{color:#aaa;font-size:14px;padding:10px 0}
+</style>
 </head>
+<body>
 
-<body class="fundo-cinema">
+<header>
+  <div class="logo">SMART<span>BOX</span></div>
+  <div class="busca"><input type="text" placeholder="🔍 Buscar filmes, séries..."></div>
+</header>
 
-    <header>
-        <div class="topo">
-            <div class="logo"><span class="icone-play">▶</span> Smart<b>Box</b></div>
-            <nav class="filtros" id="caixaFiltros">
-                <button data-filtro="todos" class="ativo">🏠 Início</button>
-                <button data-filtro="filmes">🎬 Filmes</button>
-                <button data-filtro="series">📺 Séries</button>
-                <button data-filtro="animes">⭐ Animes</button>
-            </nav>
-            <button id="btnConfig">⚙️ Configurações</button>
-        </div>
-        <div class="hero">
-            <h1 id="tituloTV">Bem-vindo a sua <span class="roxo">TV</span> 📺</h1>
-            <p>Tudo em um só lugar — Filmes, Séries, Animes e muito mais!</p>
-            <span class="online"><span class="bolinha">●</span> Online • <span id="statusApi">API não
-                    configurada</span></span>
-        </div>
-    </header>
+<div class="hero">
+  <h1>Bem-vindo, <span>Raphael</span></h1>
+  <p>O que vamos assistir hoje?</p>
+  <button>▶ Continuar Assistindo</button>
+</div>
 
-    <h2 class="titulo-secao">📺 Seus Streamings <small>Clique para abrir o app oficial</small></h2>
-    <div class="grid" id="grade">
-        <a class="app netflix" href="https://www.netflix.com/browse" target="_blank" data-cat="filmes series"><span
-                class="lado-logo"><span class="logo-netflix">N</span></span><span class="lado-texto"><b>NETFLIX</b><span
-                    class="sub">Filmes e Séries</span></span><span class="seta">›</span></a>
-        <a class="app prime" href="https://www.primevideo.com" target="_blank" data-cat="filmes series"><span
-                class="lado-logo"><span class="logo-prime">prime<br>video</span></span><span class="lado-texto"><b>Prime
-                    Video</b><span class="sub">Amazon • Filmes e Séries</span></span><span class="seta">›</span></a>
-        <a class="app hbo" href="https://play.max.com" target="_blank" data-cat="filmes series"><span
-                class="lado-logo"><span class="logo-hbo">HBO<br>max</span></span><span class="lado-texto"><b>HBO
-                    Max</b><span class="sub">Filmes e Séries</span></span><span class="seta">›</span></a>
-        <a class="app disney" href="https://www.disneyplus.com" target="_blank" data-cat="filmes series animes"><span
-                class="lado-logo"><span class="logo-disney">Disney+</span></span><span
-                class="lado-texto"><b>Disney+</b><span class="sub">Família e Animes</span></span><span
-                class="seta">›</span></a>
-        <a class="app globo" href="https://globoplay.globo.com" target="_blank" data-cat="filmes series"><span
-                class="lado-logo"><span class="logo-globo">globo<br><b>play</b></span></span><span
-                class="lado-texto"><b>Globoplay</b><span class="sub">Novelas e Séries</span></span><span
-                class="seta">›</span></a>
-        <a class="app youtube" href="https://www.youtube.com/tv" target="_blank" data-cat="todos"><span
-                class="lado-logo"><span class="logo-youtube">▶</span></span><span class="lado-texto"><b>YouTube</b><span
-                    class="sub">Vídeos • Grátis</span></span><span class="seta">›</span></a>
-        <a class="app spotify" href="https://open.spotify.com" target="_blank" data-cat="todos"><span
-                class="lado-logo"><span class="logo-spotify">♫</span></span><span class="lado-texto"><b>Spotify</b><span
-                    class="sub">Música</span></span><span class="seta">›</span></a>
-        <a class="app iptv" href="https://www.youtube.com/tv" target="_blank" data-cat="todos"><span
-                class="lado-logo"><span class="icone-grande">📺</span></span><span class="lado-texto"><b>Canais ao
-                    vivo</b><span class="sub">YouTube TV</span></span><span class="seta">›</span></a>
-        <a class="app jogos" href="https://www.crazygames.com" target="_blank" data-cat="todos"><span
-                class="lado-logo"><span class="icone-grande">🎮</span></span><span class="lado-texto"><b>Jogos</b><span
-                    class="sub">Jogue grátis</span></span><span class="seta">›</span></a>
-    </div>
+<div class="aviso-api" id="aviso-api">⚠️ API não configurada - Cole o link da API para carregar os filmes</div>
 
-    <h2 class="titulo-secao">🎬 Em Destaque - Via API <small>Aparece automaticamente quando você colocar sua API</small>
-    </h2>
-    <div id="avisoApi" class="aviso-api">
-        <b>🔌 Como ligar sua API:</b><br>
-        1. Clica em <b>⚙️ Configurações</b> lá em cima<br>
-        2. Vai em <b>6. API de Filmes</b><br>
-        3. Cola o link da sua API e clica em <b>Salvar API</b><br>
-        Exemplo de formato que funciona: <code>https://sua-api.com/filmes.json</code> ou uma API do TMDB
-    </div>
-    <div id="listaFilmes"></div>
-    <p id="msgFilmes" style="text-align:center;color:#94A3B8;padding:10px"></p>
+<h2>📺 Aplicativos</h2>
+<div class="grade">
+  <div class="app" onclick="window.open('https://www.netflix.com','_blank')"><div class="icone">🎬</div><b>Netflix</b></div>
+  <div class="app" onclick="window.open('https://www.primevideo.com','_blank')"><div class="icone">📦</div><b>Prime Video</b></div>
+  <div class="app" onclick="window.open('https://www.max.com','_blank')"><div class="icone">🟣</div><b>HBO Max</b></div>
+  <div class="app" onclick="window.open('https://www.disneyplus.com','_blank')"><div class="icone">✨</div><b>Disney+</b></div>
+  <div class="app" onclick="window.open('https://globoplay.globo.com','_blank')"><div class="icone">🌐</div><b>Globoplay</b></div>
+  <div class="app" onclick="window.open('https://www.youtube.com','_blank')"><div class="icone">▶️</div><b>YouTube</b></div>
+  <div class="app" onclick="window.open('https://open.spotify.com','_blank')"><div class="icone">🎵</div><b>Spotify</b></div>
+  <div class="app"><div class="icone">📡</div><b>Canais ao vivo</b></div>
+  <div class="app"><div class="icone">🎮</div><b>Jogos</b></div>
+</div>
 
-    <p class="dica">✅ Use as setas do controle para navegar e aperte <b>ENTER</b> para abrir</p>
+<h2>⭐ Em Destaque - Via API</h2>
+<div class="em-destaque">Configure a API para ver os destaques aqui.</div>
 
-    <footer>
-        <span>⚡ <b>SmartBox</b> • Sua TV Online, Sempre com Você!</span>
-        <span>📶 <span id="hora">00:00</span> • <span id="dataHoje"></span></span>
-    </footer>
+<!-- ======================================================= -->
+<!-- PASTA DENTRO DO SITE - É AQUI QUE VAI ORGANIZAR SOZINHO -->
+<!-- NÃO MEXER EM NADA ACIMA, SÓ COLAR O LINK LÁ EMBAIXO    -->
+<!-- ======================================================= -->
 
-    <!-- MODAL CONFIG -->
-    <div id="modalConfig" class="modal">
-        <div class="modal-caixa">
-            <h2>⚙️ Configurações</h2>
-            <p class="aviso">Tudo fica salvo, mesmo se desligar a TV.</p>
+<section id="pasta-dentro-do-site">
+  <h2>📁 Minha Pasta</h2>
+  <p class="sub">Quando você colar o link da API, os filmes e séries vão aparecer aqui dentro, já organizados.</p>
 
-            <p class="rotulo">1. Nome da sua TV:</p>
-            <input id="inputNome" type="text" placeholder="Ex: TV do Rafael" maxlength="30">
-            <button id="btnSalvarNome">💾 Salvar nome</button>
-            <p id="msgNome" class="status-ok"></p>
+  <div class="botoes-pasta">
+    <button onclick="mostrarPasta('todos')" id="botao-todos" class="botao-ativo">📁 Todos</button>
+    <button onclick="mostrarPasta('filme')" id="botao-filme">🎬 Filmes</button>
+    <button onclick="mostrarPasta('serie')" id="botao-serie">📺 Séries</button>
+  </div>
 
-            <p class="rotulo">2. Fundo da tela:</p>
-            <div class="linha-botoes">
-                <button class="btnFundo" data-fundo="cinema">🎮 Quarto Gamer</button>
-                <button class="btnFundo" data-fundo="preto">⬛ Preto</button>
-                <button class="btnFundo" data-fundo="azul">💙 Azul</button>
-                <button class="btnFundo" data-fundo="verde">💚 Verde</button>
-            </div>
+  <h3 class="titulo-pasta">🎬 Filmes</h3>
+  <div id="pasta-filmes" class="grade-pasta">
+    <p class="vazio">Nenhum filme ainda. Cole o link da API lá embaixo no código.</p>
+  </div>
 
-            <p class="rotulo">3. Tamanho dos botões:</p>
-            <div class="linha-botoes">
-                <button class="btnTamanho" data-tamanho="pequeno">Pequeno</button>
-                <button class="btnTamanho" data-tamanho="normal">Normal</button>
-                <button class="btnTamanho" data-tamanho="grande">Grande</button>
-            </div>
+  <h3 class="titulo-pasta">📺 Séries</h3>
+  <div id="pasta-series" class="grade-pasta">
+    <p class="vazio">Nenhuma série ainda. Cole o link da API lá embaixo no código.</p>
+  </div>
+</section>
 
-            <p class="rotulo">4. Menu de cima:</p>
-            <button id="btnFiltros">👁️ Esconder / Mostrar menu</button>
+<script>
+/* ============================================================
+   ÚNICO LUGAR QUE VOCÊ VAI MEXER - COLA SEU LINK AQUI
+   ============================================================ */
 
-            <p class="rotulo">5. Começar de novo:</p>
-            <button id="btnResetar">🔄 Resetar tudo</button>
+// 👉 COLA O LINK DA SUA API AQUI DENTRO DAS ASPAS:
+const LINK_DA_API = "";
 
-            <p class="rotulo">6. 🔌 API de Filmes: <small> - cole aqui e salve</small></p>
-            <input id="inputApi" type="text" placeholder="Cole o link da sua API aqui...">
-            <button id="btnSalvarApi">💾 Salvar API e Carregar Filmes</button>
-            <button id="btnTestarApi">🔄 Recarregar filmes</button>
-            <p id="msgApi" class="status-ok"></p>
+// NÃO MEXER DAQUI PRA BAIXO - O SITE ORGANIZA SOZINHO
 
-            <button id="btnFechar">❌ Fechar - ou aperta ESC</button>
-            <p class="aviso" style="margin-top:10px">No controle: seta pra cima / baixo pra andar, ENTER pra apertar,
-                ESC pra fechar.</p>
-        </div>
-    </div>
+let todosOsItens = [];
 
-    <script>
-        /* =========================================================
-           ⚙️ CONFIG DA API - É AQUI QUE VOCÊ MUDA, RAFAEL
-        
-              1. Se sua API devolve uma LISTA assim:
-              [{"titulo":"Filme 1","poster":"https://...jpg","ano":"2024","nota":"8.5","link":"https://..."}]
-              É só colar o link abaixo e pronto.
-        
-              2. Se sua API for do TMDB, deixa o formato TMDB e cola sua chave.
-           ========================================================= */
-        var CONFIG_API = {
-            url: "", // <-- COLOQUE SEU LINK AQUI EX: "https://sua-api.com/filmes.json"
-            tipo: "lista", // "lista" ou "tmdb"
-            chaveTmdb: "" // se for TMDB, coloque sua chave aqui
-        };
+async function carregarPasta() {
+  const aviso = document.getElementById("aviso-api");
+  if (!LINK_DA_API || LINK_DA_API === "") {
+    return; // Ainda sem link, mantém o aviso
+  }
+  aviso.style.display = "none";
 
-        var apps = document.querySelectorAll('.app');
-        var filtros = document.querySelectorAll('.filtros button');
-        var btnConfig = document.getElementById('btnConfig');
-        var modal = document.getElementById('modalConfig');
-        var btnFechar = document.getElementById('btnFechar');
-        var btnsFundo = document.querySelectorAll('.btnFundo');
-        var btnsTamanho = document.querySelectorAll('.btnTamanho');
-        var btnFiltros = document.getElementById('btnFiltros');
-        var btnResetar = document.getElementById('btnResetar');
-        var btnSalvarNome = document.getElementById('btnSalvarNome');
-        var inputNome = document.getElementById('inputNome');
-        var tituloTV = document.getElementById('tituloTV');
-        var caixaFiltros = document.getElementById('caixaFiltros');
-        var grade = document.getElementById('grade');
-        var horaEl = document.getElementById('hora');
-        var dataEl = document.getElementById('dataHoje');
-        var inputApi = document.getElementById('inputApi');
-        var btnSalvarApi = document.getElementById('btnSalvarApi');
-        var btnTestarApi = document.getElementById('btnTestarApi');
-        var msgApi = document.getElementById('msgApi');
-        var msgNome = document.getElementById('msgNome');
-        var statusApi = document.getElementById('statusApi');
-        var listaFilmes = document.getElementById('listaFilmes');
-        var avisoApi = document.getElementById('avisoApi');
-        var msgFilmes = document.getElementById('msgFilmes');
+  try {
+    const resposta = await fetch(LINK_DA_API);
+    const dados = await resposta.json();
 
-        if (apps[0]) apps[0].focus();
+    // Aceita qualquer formato que o link mandar:
+    // lista direta, .results, .filmes, .series, .data
+    let lista = dados.results || dados.filmes || dados.data || dados;
+    // Se vier separado filmes + series, junta tudo
+    if (dados.filmes && dados.series) {
+      lista = [...dados.filmes, ...dados.series];
+    }
+    if (!Array.isArray(lista)) lista = [];
 
-        // Hora e data
-        function atualizarHora() {
-            var agora = new Date();
-            horaEl.textContent = String(agora.getHours()).padStart(2, '0') + ':' + String(agora.getMinutes()).padStart(2, '0');
-            dataEl.textContent = String(agora.getDate()).padStart(2, '0') + '/' + String(agora.getMonth() + 1).padStart(2, '0') + '/' + agora.getFullYear();
-        }
-        atualizarHora(); setInterval(atualizarHora, 30000);
+    todosOsItens = lista;
+    mostrarPasta('todos');
 
-        function marcarSelecionado(lista, valor, attr) {
-            lista.forEach(function (b) {
-                if (b.getAttribute(attr) === valor) b.classList.add('selecionado');
-                else b.classList.remove('selecionado');
-            });
-        }
-        function aplicarFundo(fundo) {
-            document.body.className = 'fundo-' + fundo;
-            marcarSelecionado(btnsFundo, fundo, 'data-fundo');
-            localStorage.setItem('fundoTV2', fundo);
-        }
-        function aplicarTamanho(tamanho) {
-            grade.classList.remove('pequeno', 'grande');
-            if (tamanho === 'pequeno') grade.classList.add('pequeno');
-            if (tamanho === 'grande') grade.classList.add('grande');
-            marcarSelecionado(btnsTamanho, tamanho, 'data-tamanho');
-            localStorage.setItem('tamanhoTV', tamanho);
-        }
-        function aplicarNome(nome) {
-            tituloTV.textContent = '';
-            var txt = document.createTextNode('Bem-vindo, ' + nome + ' - sua ');
-            var span = document.createElement('span'); span.className = 'roxo'; span.textContent = 'TV';
-            var txt2 = document.createTextNode(' 📺');
-            tituloTV.appendChild(txt); tituloTV.appendChild(span); tituloTV.appendChild(txt2);
-        }
-        // Carrega salvo
-        var nomeSalvo = localStorage.getItem('nomeTV');
-        if (nomeSalvo) aplicarNome(nomeSalvo);
-        var fundoSalvo = localStorage.getItem('fundoTV2') || 'cinema';
-        aplicarFundo(fundoSalvo);
-        var tamanhoSalvo = localStorage.getItem('tamanhoTV') || 'normal';
-        aplicarTamanho(tamanhoSalvo);
-        var apiSalva = localStorage.getItem('apiFilmes') || CONFIG_API.url;
-        if (apiSalva) { inputApi.value = apiSalva; }
+  } catch (erro) {
+    console.log("Erro ao carregar API:", erro);
+  }
+}
 
-        // Filtros
-        filtros.forEach(function (botao) {
-            botao.addEventListener('click', function () {
-                var cat = botao.getAttribute('data-filtro');
-                filtros.forEach(function (b) { b.classList.remove('ativo'); });
-                botao.classList.add('ativo');
-                apps.forEach(function (app) {
-                    var cats = app.getAttribute('data-cat') || '';
-                    if (cat === 'todos' || cats.indexOf(cat) !== -1) app.style.display = 'flex';
-                    else app.style.display = 'none';
-                });
-            });
-        });
+function pegarTitulo(item){
+  return item.title || item.titulo || item.nome || item.name || "Sem título";
+}
 
-        // Modal
-        function abrirConfig() { modal.classList.add('aberto'); inputNome.focus(); }
-        function fecharConfig() { modal.classList.remove('aberto'); btnConfig.focus(); }
-        btnConfig.addEventListener('click', abrirConfig);
-        btnFechar.addEventListener('click', fecharConfig);
-        modal.addEventListener('click', function (e) { if (e.target === modal) fecharConfig(); });
+function pegarCapa(item){
+  const capa = item.poster_path || item.poster || item.capa || item.imagem || item.thumbnail || "";
+  if (!capa) return "https://via.placeholder.com/300x450?text=Sem+Capa";
+  if (capa.startsWith("http")) return capa;
+  return "https://image.tmdb.org/t/p/w500" + capa;
+}
 
-        btnSalvarNome.addEventListener('click', function () {
-            var n = inputNome.value.trim();
-            if (n !== '') {
-                aplicarNome(n);
-                localStorage.setItem('nomeTV', n);
-                inputNome.value = '';
-                msgNome.textContent = '✅ Salvo! Nome: ' + n;
-            } else { msgNome.textContent = '⚠️ Digite um nome primeiro.'; }
-        });
-        btnsFundo.forEach(function (b) { b.addEventListener('click', function () { aplicarFundo(b.getAttribute('data-fundo')); }); });
-        btnsTamanho.forEach(function (b) { b.addEventListener('click', function () { aplicarTamanho(b.getAttribute('data-tamanho')); }); });
-        btnFiltros.addEventListener('click', function () {
-            if (caixaFiltros.style.display === 'none') { caixaFiltros.style.display = 'flex'; btnFiltros.textContent = '👁️ Esconder menu'; }
-            else { caixaFiltros.style.display = 'none'; btnFiltros.textContent = '👁️ Mostrar menu'; }
-        });
-        btnResetar.addEventListener('click', function () { if (confirm('Tem certeza? Vai apagar nome, fundo e API.')) { localStorage.clear(); location.reload(); } });
+function eSerie(item){
+  // O site descobre sozinho se é série
+  if (item.type === "serie" || item.type === "series" || item.tipo === "serie" || item.tipo === "series") return true;
+  if (item.media_type === "tv" || item.media_type === "serie") return true;
+  if (item.seasons || item.temporadas || item.episodios || item.first_air_date) return true;
+  if (item.category === "serie" || item.categoria === "serie") return true;
+  return false;
+}
 
-        // ========== API DE FILMES - NÃO PRECISA MEXER AQUI EMBAIXO ==========
-        async function carregarFilmes() {
-            var url = localStorage.getItem('apiFilmes') || CONFIG_API.url;
-            if (!url || url === '') {
-                statusApi.textContent = 'API não configurada';
-                msgFilmes.textContent = 'Configure sua API em Configurações para ver os filmes aqui.';
-                return;
-            }
-            statusApi.textContent = 'Carregando filmes...';
-            msgFilmes.textContent = '🔄 Carregando filmes...';
-            try {
-                var resposta = await fetch(url);
-                var dados = await resposta.json();
-                // Aceita 3 formatos: lista direta, {results:[...]} do TMDB, ou {filmes:[...]}
-                var lista = Array.isArray(dados) ? dados : (dados.results || dados.filmes || dados.data || []);
-                if (!lista || lista.length === 0) { msgFilmes.textContent = 'API conectou, mas não veio nenhum filme. Confira o link.'; return; }
-                listaFilmes.innerHTML = '';
-                avisoApi.style.display = 'none';
-                lista.slice(0, 12).forEach(function (f) {
-                    var titulo = f.titulo || f.title || f.nome || f.name || 'Sem título';
-                    var poster = f.poster || f.poster_path || f.imagem || f.image || '';
-                    if (poster && poster.indexOf('http') !== 0 && poster.indexOf('/') === 0) poster = 'https://image.tmdb.org/t/p/w500' + poster;
-                    if (!poster) poster = 'https://via.placeholder.com/300x450/1a1a1a/ffffff?text=' + encodeURIComponent(titulo);
-                    var ano = f.ano || f.year || (f.release_date ? f.release_date.slice(0, 4) : '') || '';
-                    var nota = f.nota || f.vote_average || f.rating || '';
-                    var link = f.link || f.url || '#';
-                    var card = document.createElement('a');
-                    card.className = 'card-filme';
-                    card.href = link; card.target = '_blank';
-                    card.innerHTML = '<img src="' + poster + '" alt=""><div class="info"><b></b><span></span><br><span class="nota"></span></div>';
-                    card.querySelector('b').textContent = titulo;
-                    card.querySelectorAll('span')[0].textContent = ano ? '📅 ' + ano : '';
-                    card.querySelector('.nota').textContent = nota ? '⭐ ' + nota : '';
-                    listaFilmes.appendChild(card);
-                });
-                statusApi.textContent = 'API conectada • ' + lista.length + ' filmes';
-                msgFilmes.textContent = '✅ ' + lista.length + ' filmes carregados da sua API!';
-                msgApi.textContent = '✅ API funcionando!';
-            } catch (erro) {
-                statusApi.textContent = 'Erro na API';
-                msgFilmes.textContent = '❌ Não consegui carregar. Veja se o link está certo e se a API permite acesso (CORS).';
-                msgApi.textContent = '❌ Erro: ' + erro.message;
-            }
-        }
-        btnSalvarApi.addEventListener('click', function () {
-            var u = inputApi.value.trim();
-            if (u === '') { msgApi.textContent = '⚠️ Cole o link da API primeiro.'; return; }
-            localStorage.setItem('apiFilmes', u);
-            msgApi.textContent = '✅ API salva! Carregando...';
-            carregarFilmes();
-            setTimeout(fecharConfig, 1200);
-        });
-        btnTestarApi.addEventListener('click', carregarFilmes);
-        carregarFilmes();
+function criarCartao(item){
+  const cartao = document.createElement("div");
+  cartao.className = "cartao-pasta";
+  cartao.innerHTML = `<img src="${pegarCapa(item)}" alt="${pegarTitulo(item)}" onerror="this.src='https://via.placeholder.com/300x450?text=Sem+Capa'"><p>${pegarTitulo(item)}</p>`;
+  // Se o link tiver link pra assistir, clica e abre
+  const linkAssistir = item.link || item.url || item.watch_url;
+  if (linkAssistir) {
+    cartao.style.cursor = "pointer";
+    cartao.onclick = () => window.open(linkAssistir, "_blank");
+  }
+  return cartao;
+}
 
-        // Controle remoto
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' || e.key === 'Backspace') {
-                if (modal.classList.contains('aberto')) { e.preventDefault(); fecharConfig(); return; }
-            }
-            if (modal.classList.contains('aberto')) {
-                var dentro = modal.querySelectorAll('input, button');
-                var atualDentro = Array.prototype.indexOf.call(dentro, document.activeElement);
-                if (atualDentro === -1) atualDentro = 0;
-                if (e.key === 'Enter') return;
-                var novoDentro = atualDentro;
-                if (e.key === 'ArrowDown') novoDentro = atualDentro + 1 < dentro.length ? atualDentro + 1 : 0;
-                if (e.key === 'ArrowUp') novoDentro = atualDentro - 1 >= 0 ? atualDentro - 1 : dentro.length - 1;
-                if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') novoDentro = atualDentro + 1 < dentro.length ? atualDentro + 1 : 0;
-                if (novoDentro !== atualDentro) { e.preventDefault(); dentro[novoDentro].focus(); }
-                return;
-            }
-            if (e.key === 'Enter') return;
-            var focaveis = document.querySelectorAll('#btnConfig, .filtros button, .app, .card-filme');
-            var atual = Array.prototype.indexOf.call(focaveis, document.activeElement);
-            if (atual === -1) atual = 0;
-            var novo = atual;
-            if (e.key === 'ArrowRight' && atual < focaveis.length - 1) novo = atual + 1;
-            if (e.key === 'ArrowLeft' && atual > 0) novo = atual - 1;
-            if (e.key === 'ArrowDown' && atual + 3 < focaveis.length) novo = atual + 3;
-            if (e.key === 'ArrowUp' && atual - 3 >= 0) novo = atual - 3;
-            if (novo !== atual) { e.preventDefault(); focaveis[novo].focus(); }
-        });
-    </script>
+function mostrarPasta(tipo){
+  const lugarFilmes = document.getElementById("pasta-filmes");
+  const lugarSeries = document.getElementById("pasta-series");
+
+  document.getElementById("botao-todos").classList.remove("botao-ativo");
+  document.getElementById("botao-filme").classList.remove("botao-ativo");
+  document.getElementById("botao-serie").classList.remove("botao-ativo");
+  document.getElementById("botao-" + tipo).classList.add("botao-ativo");
+
+  lugarFilmes.innerHTML = "";
+  lugarSeries.innerHTML = "";
+
+  let qtdFilmes = 0;
+  let qtdSeries = 0;
+
+  todosOsItens.forEach((item) => {
+    const serie = eSerie(item);
+    const cartao = criarCartao(item);
+
+    if (tipo === "todos") {
+      if (serie) { lugarSeries.appendChild(cartao); qtdSeries++; }
+      else { lugarFilmes.appendChild(cartao); qtdFilmes++; }
+    } else if (tipo === "filme" && !serie) {
+      lugarFilmes.appendChild(cartao); qtdFilmes++;
+    } else if (tipo === "serie" && serie) {
+      lugarSeries.appendChild(cartao); qtdSeries++;
+    }
+  });
+
+  if (tipo === "todos" || tipo === "filme") {
+    if (qtdFilmes === 0) lugarFilmes.innerHTML = '<p class="vazio">Nenhum filme nessa pasta.</p>';
+  }
+  if (tipo === "todos" || tipo === "serie") {
+    if (qtdSeries === 0) lugarSeries.innerHTML = '<p class="vazio">Nenhuma série nessa pasta.</p>';
+  }
+}
+
+document.addEventListener("DOMContentLoaded", carregarPasta);
+</script>
+
 </body>
-
 </html>
